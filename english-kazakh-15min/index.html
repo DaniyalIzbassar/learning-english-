@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Til15 — Күніне 15 минут ағылшын тілі (A1–B1)</title>
+<style>
+  :root {
+    --bg: #f8fafc; --surface: #ffffff; --soft: #f1f5f9; --border: #e2e8f0;
+    --text: #0f172a; --sec: #475569; --muted: #64748b;
+    --primary: #2563eb; --primary-h: #1d4ed8; --p-soft: #eff6ff; --p-bd: #bfdbfe;
+    --ok: #16a34a; --ok-h: #15803d; --ok-soft: #dcfce7; --ok-bd: #86efac;
+    --warn: #d97706; --warn-soft: #fef3c7; --warn-bd: #fde68a;
+    --err: #dc2626; --err-soft: #fee2e2;
+    --r: 16px; --r-lg: 22px; --ease: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    --sh-sm: 0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+    --sh: 0 8px 24px rgba(15,23,42,.06), 0 2px 6px rgba(15,23,42,.04);
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; font-size: 16px; min-height: 100vh; padding-bottom: 84px; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(37,99,235,.35); outline-offset: 2px; }
+  .hidden { display: none !important; }
+  .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .flex-wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .sec-txt { color: var(--sec); }
+  .mut-txt { color: var(--muted); }
+  .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; }
+
+  /* Sticky Top Navigation */
+  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .topbar-inner { max-width: 1160px; margin: 0 auto; padding: 0 16px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; flex-shrink: 0; }
+  .brand-logo { width: 36px; height: 36px; border-radius: 10px; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .95rem; box-shadow: 0 4px 12px rgba(37,99,235,.28); }
+  .desktop-nav { display: none; align-items: center; gap: 4px; overflow-x: auto; }
+  .nav-btn { padding: 8px 12px; border-radius: 10px; font-size: .92rem; font-weight: 600; color: var(--sec); transition: var(--ease); white-space: nowrap; }
+  .nav-btn:hover { background: var(--soft); color: var(--text); }
+  .nav-btn.active { background: var(--p-soft); color: var(--primary); }
+  .header-status { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .pill-stat { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; font-size: .85rem; font-weight: 700; background: var(--soft); border: 1px solid var(--border); transition: var(--ease); }
+  .pill-stat.timer-active { background: var(--p-soft); border-color: var(--p-bd); color: var(--primary); }
+  .pill-stat.streak-hot { background: var(--warn-soft); border-color: var(--warn-bd); color: #92400e; }
+
+  /* Mobile Bottom Nav & Drawer */
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -4px 18px rgba(15,23,42,.06); }
+  .bnav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 2px; border-radius: 12px; font-size: .72rem; font-weight: 600; color: var(--muted); position: relative; transition: var(--ease); }
+  .bnav-btn svg { width: 21px; height: 21px; stroke-width: 2; }
+  .bnav-btn.active { color: var(--primary); background: var(--p-soft); }
+  .bnav-badge { position: absolute; top: 2px; right: 16%; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: var(--primary); color: #fff; font-size: .65rem; font-weight: 700; display: grid; place-items: center; }
+  .drawer-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(15,23,42,.4); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+  .mobile-drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 75; background: var(--surface); border-radius: 24px 24px 0 0; padding: 18px 16px calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateY(100%); transition: transform .28s cubic-bezier(.22,1,.36,1); box-shadow: 0 -12px 32px rgba(15,23,42,.14); }
+  .mobile-drawer.open { transform: translateY(0); }
+  .drawer-handle { width: 42px; height: 4px; border-radius: 99px; background: var(--border); margin: 0 auto 14px; }
+  .drawer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .drawer-item { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 14px; background: var(--soft); border: 1px solid var(--border); font-weight: 700; font-size: .92rem; text-align: left; }
+  .drawer-item.active { background: var(--p-soft); border-color: var(--p-bd); color: var(--primary); }
+
+  /* Layout & Shared Components */
+  .container { max-width: 1160px; margin: 0 auto; padding: 20px 16px 32px; }
+  .section-view { display: none; animation: fadeSlideUp .28s cubic-bezier(.22,1,.36,1); }
+  .section-view.active { display: block; }
+  @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 20px; box-shadow: var(--sh-sm); }
+  .section-head { margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .section-title { font-size: clamp(1.45rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+  .section-subtitle { color: var(--sec); font-size: .98rem; margin-top: 4px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: .96rem; transition: var(--ease); }
+  .btn:active { transform: scale(.98); }
+  .btn-lg { padding: 15px 32px; font-size: 1.1rem; border-radius: 14px; }
+  .btn-sm { padding: 8px 13px; font-size: .86rem; border-radius: 10px; }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 18px rgba(37,99,235,.25); }
+  .btn-primary:hover { background: var(--primary-h); transform: translateY(-1px); }
+  .btn-success { background: var(--ok); color: #fff; box-shadow: 0 6px 16px rgba(22,163,74,.22); }
+  .btn-success:hover { background: var(--ok-h); transform: translateY(-1px); }
+  .btn-soft { background: var(--p-soft); color: var(--primary); border: 1px solid var(--p-bd); }
+  .btn-soft:hover { background: #dbeafe; }
+  .btn-outline { background: var(--surface); border: 1px solid var(--border); }
+  .btn-outline:hover { background: var(--soft); }
+  .btn-warning { background: var(--warn-soft); color: #92400e; border: 1px solid var(--warn-bd); }
+  .btn-warning:hover { background: #fde68a; }
+  .btn-listen { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font-size: .84rem; font-weight: 700; background: var(--p-soft); color: var(--primary); border: 1px solid var(--p-bd); transition: var(--ease); flex-shrink: 0; }
+  .btn-listen:hover { background: #dbeafe; }
+  .btn-listen.compact { padding: 4px 9px; font-size: .78rem; }
+  .btn-listen.speaking { background: var(--primary); color: #fff; animation: pulseRing 1.1s infinite; }
+  @keyframes pulseRing { 0%,100% { box-shadow: 0 0 0 0 rgba(37,99,235,.38); } 50% { box-shadow: 0 0 0 6px rgba(37,99,235,0); } }
+
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--soft); color: var(--sec); border: 1px solid var(--border); }
+  .badge-primary { background: var(--p-soft); color: var(--primary); border-color: var(--p-bd); }
+  .badge-success { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-bd); }
+  .badge-warning { background: var(--warn-soft); color: #92400e; border-color: var(--warn-bd); }
+
+  /* Home */
+  .hero { background: linear-gradient(135deg, #fff 0%, #eff6ff 100%); border: 1px solid var(--p-bd); border-radius: var(--r-lg); padding: 28px 20px; box-shadow: var(--sh); }
+  .hero-grid { display: grid; gap: 24px; align-items: center; }
+  .hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.85rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.16; margin: 12px 0 14px; }
+  .hero p { font-size: 1.05rem; color: var(--sec); max-width: 60ch; margin-bottom: 22px; }
+  .hero-mini { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--sh-sm); display: grid; gap: 12px; }
+  .mini-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 12px; background: var(--soft); }
+  .grid-3, .grid-2 { display: grid; gap: 14px; } .grid-3 { margin-top: 20px; }
+  .method-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--p-soft); color: var(--primary); display: grid; place-items: center; font-size: 1.35rem; margin-bottom: 12px; }
+  .quick-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
+  .quick-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; text-align: left; transition: var(--ease); box-shadow: var(--sh-sm); }
+  .quick-tile:hover { border-color: var(--p-bd); transform: translateY(-2px); box-shadow: var(--sh); }
+  .quick-tile strong { display: block; font-size: 1rem; margin: 6px 0 2px; }
+  .quick-tile span { font-size: .85rem; color: var(--muted); }
+
+  /* Test & Progress Bars */
+  .test-box { max-width: 720px; margin: 0 auto; }
+  .progress-track { height: 10px; width: 100%; background: var(--soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width .4s cubic-bezier(.22,1,.36,1); }
+  .progress-fill.green { background: var(--ok); }
+  .test-options { display: grid; gap: 10px; margin: 18px 0; }
+  .option-btn { width: 100%; text-align: left; padding: 14px 16px; border-radius: 12px; border: 2px solid var(--border); background: var(--surface); font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: var(--ease); }
+  .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--p-soft); }
+  .option-btn.correct { border-color: var(--ok); background: var(--ok-soft); color: #14532d; }
+  .option-btn.wrong { border-color: var(--err); background: var(--err-soft); color: #7f1d1d; }
+  .test-feedback { padding: 14px 16px; border-radius: 12px; background: var(--soft); border-left: 4px solid var(--primary); margin-bottom: 16px; }
+
+  /* 30-Day Plan */
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .pill-tab { padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: .88rem; background: var(--surface); border: 1px solid var(--border); color: var(--sec); transition: var(--ease); }
+  .pill-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .days-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 24px; }
+  .day-tile { background: var(--surface); border: 2px solid var(--border); border-radius: 14px; padding: 13px 12px; text-align: left; transition: var(--ease); display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-height: 98px; }
+  .day-tile:hover { border-color: var(--p-bd); transform: translateY(-2px); box-shadow: var(--sh-sm); }
+  .day-tile.selected { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.16); }
+  .day-tile.completed { background: var(--ok-soft); border-color: var(--ok); color: #14532d; }
+  .day-tile.completed.selected { box-shadow: 0 0 0 3px rgba(22,163,74,.24); }
+  .day-topic { font-size: .83rem; font-weight: 600; color: var(--sec); line-height: 1.3; }
+  .day-tile.completed .day-topic { color: #166534; }
+  .lesson-panel { border: 2px solid var(--p-bd); border-radius: var(--r-lg); background: var(--surface); padding: 20px; box-shadow: var(--sh); }
+  .lesson-block { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .lesson-block-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; font-size: 1.12rem; font-weight: 800; }
+  .words-grid { display: grid; gap: 12px; }
+  .word-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: var(--bg); display: flex; flex-direction: column; gap: 8px; }
+  .word-en { font-size: 1.15rem; font-weight: 800; }
+  .word-tr { font-size: .84rem; color: var(--muted); font-weight: 600; }
+  .word-kk { font-size: 1rem; font-weight: 700; color: var(--primary); }
+  .word-ex { font-size: .88rem; background: var(--surface); padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border); }
+  .dialogue-list { display: grid; gap: 10px; }
+  .dialogue-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 13px 15px; border-radius: 14px; background: var(--bg); border: 1px solid var(--border); transition: var(--ease); }
+  .dialogue-line.active-line { border-color: var(--primary); background: var(--p-soft); }
+  .speaker-badge { display: inline-block; min-width: 28px; padding: 2px 8px; border-radius: 999px; font-size: .78rem; font-weight: 800; background: var(--p-soft); color: var(--primary); margin-bottom: 4px; }
+  .speaker-badge.b { background: var(--ok-soft); color: var(--ok); }
+  .grammar-box { background: var(--p-soft); border: 1px solid var(--p-bd); border-radius: 14px; padding: 16px; }
+  .grammar-ex { background: var(--surface); padding: 10px 13px; border-radius: 10px; border: 1px solid var(--p-bd); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .speaking-task-box { background: #f0fdf4; border: 1px solid var(--ok-bd); border-radius: 14px; padding: 16px; display: grid; gap: 12px; }
+  .speaking-model { background: var(--surface); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--ok-bd); }
+
+  /* Flashcards */
+  .flashcard-stage { max-width: 600px; margin: 0 auto; }
+  .select-input { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-weight: 600; max-width: 100%; }
+  .flip-perspective { perspective: 1200px; margin: 14px 0 18px; }
+  .flip-card { position: relative; width: 100%; min-height: 330px; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.22,1,.36,1); cursor: pointer; }
+  .flip-card.flipped { transform: rotateY(180deg); }
+  .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--surface); border: 2px solid var(--border); border-radius: var(--r-lg); padding: 22px; box-shadow: var(--sh); display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
+  .flip-face.back { transform: rotateY(180deg); background: linear-gradient(160deg, #fff 0%, #eff6ff 100%); border-color: var(--p-bd); }
+  .fc-main { text-align: center; margin: auto 0; padding: 12px 0; }
+  .fc-word-en { font-size: clamp(1.7rem, 4vw, 2.25rem); font-weight: 800; line-height: 1.2; }
+  .fc-word-kk { font-size: clamp(1.45rem, 3.8vw, 1.95rem); font-weight: 800; color: var(--primary); line-height: 1.25; }
+  .fc-ex-box { margin-top: 14px; padding: 10px 14px; background: var(--surface); border-radius: 12px; border: 1px solid var(--p-bd); }
+  .fc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fc-btn { padding: 15px 14px; border-radius: 14px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: var(--ease); }
+  .fc-btn small { font-size: .78rem; font-weight: 600; opacity: .9; }
+
+  /* Speaking, Tips & Progress */
+  .speaking-spotlight { border: 2px solid var(--p-bd); background: linear-gradient(180deg, #fff 0%, #f8fafc 100%); }
+  .said-aloud-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface); cursor: pointer; transition: var(--ease); font-weight: 700; }
+  .said-aloud-field:hover { border-color: var(--ok-bd); }
+  .said-aloud-field.checked { background: var(--ok-soft); border-color: var(--ok); color: #14532d; }
+  .said-aloud-checkbox { width: 22px; height: 22px; accent-color: var(--ok); cursor: pointer; }
+  .speaking-list { display: grid; gap: 12px; margin-top: 18px; }
+  .speaking-item { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+  .speaking-item.done { border-color: var(--ok-bd); background: #f0fdf4; }
+  .tips-grid { display: grid; gap: 14px; }
+  .tip-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: var(--p-soft); color: var(--primary); font-weight: 800; font-size: .9rem; flex-shrink: 0; }
+  .tip-example { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: .9rem; border-left: 3px solid var(--primary); }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+  .stat-value { font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 800; line-height: 1.2; margin: 6px 0 2px; }
+  .bar-chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 165px; padding-top: 22px; }
+  .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .bar-wrap { width: 100%; max-width: 36px; flex: 1; display: flex; align-items: flex-end; background: var(--soft); border-radius: 8px; overflow: hidden; }
+  .bar-fill { width: 100%; background: var(--primary); border-radius: 8px 8px 0 0; min-height: 4px; transition: height .45s cubic-bezier(.22,1,.36,1); }
+  .bar-fill.today { background: var(--ok); }
+  .srs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .srs-box { padding: 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
+
+  .toast { position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-16px); z-index: 90; background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: .9rem; font-weight: 600; box-shadow: 0 10px 28px rgba(15,23,42,.22); opacity: 0; pointer-events: none; transition: all .25s ease; max-width: 90vw; text-align: center; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (min-width: 640px) {
+    .hero { padding: 36px 32px; }
+    .days-grid { grid-template-columns: repeat(3, 1fr); }
+    .words-grid, .tips-grid { grid-template-columns: repeat(2, 1fr); }
+    .quick-links, .stats-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (min-width: 768px) {
+    .hero-grid { grid-template-columns: 1.35fr 0.9fr; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .days-grid { grid-template-columns: repeat(5, 1fr); }
+    .speaking-item { flex-direction: row; align-items: center; justify-content: space-between; }
+  }
+  @media (min-width: 960px) {
+    body { padding-bottom: 24px; }
+    .desktop-nav { display: flex; }
+    .bottom-nav, .mobile-drawer, .drawer-backdrop { display: none !important; }
+    .days-grid { grid-template-columns: repeat(6, 1fr); }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" onclick="navigate('home')" aria-label="Басты бетке өту">
+        <span class="brand-logo">T15</span><span>Til15</span>
+      </button>
+      <nav class="desktop-nav" aria-label="Негізгі мәзір">
+        <button class="nav-btn active" data-route="home" onclick="navigate('home')">Басты бет</button>
+        <button class="nav-btn" data-route="test" onclick="navigate('test')">Деңгей тесті</button>
+        <button class="nav-btn" data-route="plan" onclick="navigate('plan')">30 күн</button>
+        <button class="nav-btn" data-route="flashcards" onclick="navigate('flashcards')">Карточкалар</button>
+        <button class="nav-btn" data-route="dialogues" onclick="navigate('dialogues')">Диалогтар</button>
+        <button class="nav-btn" data-route="speaking" onclick="navigate('speaking')">Сөйлеу</button>
+        <button class="nav-btn" data-route="tips" onclick="navigate('tips')">Кеңестер</button>
+        <button class="nav-btn" data-route="progress" onclick="navigate('progress')">Прогресс</button>
+      </nav>
+      <div class="header-status">
+        <button class="pill-stat" id="timer-pill" onclick="toggleDailyTimer()" title="15 минуттық таймерді қосу/тоқтату"><span>⏱</span><span id="timer-display">15:00</span></button>
+        <button class="pill-stat streak-hot" onclick="navigate('progress')" title="Үзіліссіз күндер"><span>🔥</span><span id="header-streak">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. HOME -->
+    <section id="view-home" class="section-view active">
+      <div class="hero">
+        <div class="hero-grid">
+          <div>
+            <span class="badge badge-primary">Қазақ тілді үйренушілерге • A1–B1</span>
+            <h1>Күніне 15 минут — 30 күнде нәтиже</h1>
+            <p>
+              Ағылшын тілін жаттаумен емес, <strong>сөйлеу арқылы</strong> үйреніңіз. Күніне бар болғаны 15 минут:
+              8 қажетті сөз, 1 өмірлік диалог, қарапайым грамматика және ақылды аралық қайталау (spaced repetition).
+            </p>
+            <div class="flex-wrap">
+              <button class="btn btn-primary btn-lg" onclick="startLearning()">Бастау</button>
+              <button class="btn btn-soft btn-lg" onclick="navigate('test')">Деңгей тесті (10 сұрақ)</button>
+            </div>
+          </div>
+          <div class="hero-mini">
+            <div class="flex-between"><strong>Бүгінгі мәртебеңіз</strong><span class="badge badge-primary" id="home-level-badge">Деңгей: A1</span></div>
+            <div class="mini-row"><span>🔥 Үзіліссіз күн</span><strong id="home-streak">0 күн</strong></div>
+            <div class="mini-row"><span>✅ Аяқталған сабақ</span><strong id="home-days">0 / 30</strong></div>
+            <div class="mini-row"><span>🧠 Қайталайтын карточка</span><strong id="home-due">0 сөз</strong></div>
+            <button class="btn btn-outline btn-sm" onclick="navigate('flashcards')">Карточкаларды қайталау</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card"><div class="method-icon">🗣️</div><h3 class="mb-2">1. Алдымен сөйлеу</h3><p class="sec-txt" style="font-size:.94rem;">Сөздерді іштей оқып қана қоймай, әр сабақта дайын сөйлемдерді дауыстап айтып жаттығасыз.</p></div>
+        <div class="card"><div class="method-icon">🔁</div><h3 class="mb-2">2. Аралық қайталау</h3><p class="sec-txt" style="font-size:.94rem;">Ұмытқан сөздер тез оралады, ал білетін сөздер 1, 3, 7 және 14 күннен кейін ғана қайталанады.</p></div>
+        <div class="card"><div class="method-icon">⏱️</div><h3 class="mb-2">3. Күніне 15 минут</h3><p class="sec-txt" style="font-size:.94rem;">5 мин жаңа сөз + 5 мин диалог пен грамматика + 5 мин дауыстап қайталау. Қысқа, бірақ жүйелі.</p></div>
+      </div>
+
+      <div class="quick-links">
+        <button class="quick-tile" onclick="navigate('plan')"><span style="font-size:1.4rem;">📅</span><strong>30 күндік жоспар</strong><span>Күн сайын 8 сөз + диалог</span></button>
+        <button class="quick-tile" onclick="navigate('dialogues')"><span style="font-size:1.4rem;">💬</span><strong>Өмірлік диалогтар</strong><span>Әуежай, дәмхана, дүкен</span></button>
+        <button class="quick-tile" onclick="navigate('speaking')"><span style="font-size:1.4rem;">🎙️</span><strong>Сөйлеу тәжірибесі</strong><span>Тыңдау және қайталау</span></button>
+        <button class="quick-tile" onclick="navigate('tips')"><span style="font-size:1.4rem;">💡</span><strong>8 тиімді кеңес</strong><span>Жылдам үйрену тәсілдері</span></button>
+      </div>
+    </section>
+
+    <!-- 2. LEVEL TEST -->
+    <section id="view-test" class="section-view">
+      <div class="section-head"><div><h2 class="section-title">Деңгейді анықтау тесті</h2><p class="section-subtitle">10 сұраққа жауап беріп, өз деңгейіңізді (A1 / A2 / B1) және бастайтын күнді біліңіз.</p></div></div>
+      <div class="card test-box" id="test-container"></div>
+    </section>
+
+    <!-- 3. 30-DAY PLAN -->
+    <section id="view-plan" class="section-view">
+      <div class="section-head">
+        <div><h2 class="section-title">30 күндік оқу жоспары</h2><p class="section-subtitle">Күнді таңдаңыз: 8 жаңа сөз, 1 диалог, 1 грамматикалық кеңес және 1 сөйлеу тапсырмасы.</p></div>
+        <span class="badge badge-success" id="plan-completed-badge">Аяқталған: 0 / 30</span>
+      </div>
+      <div class="filter-pills" id="plan-filters">
+        <button class="pill-tab active" data-filter="all" onclick="setPlanFilter('all')">Барлығы (1–30)</button>
+        <button class="pill-tab" data-filter="A1" onclick="setPlanFilter('A1')">A1 (1–10 күн)</button>
+        <button class="pill-tab" data-filter="A2" onclick="setPlanFilter('A2')">A2 (11–20 күн)</button>
+        <button class="pill-tab" data-filter="B1" onclick="setPlanFilter('B1')">B1 (21–30 күн)</button>
+      </div>
+      <div class="days-grid" id="days-grid"></div>
+      <div class="lesson-panel" id="lesson-panel"></div>
+    </section>
+
+    <!-- 4. FLASHCARDS -->
+    <section id="view-flashcards" class="section-view">
+      <div class="section-head"><div><h2 class="section-title">Сөздік карточкалар (Spaced Repetition)</h2><p class="section-subtitle">Карточканы басып аударыңыз. «Қайталау» — жақын арада оралады, «Білемін» — 1, 3, 7, 14 күннен соң келеді.</p></div></div>
+      <div class="flashcard-stage">
+        <div class="flex-between mb-4">
+          <select class="select-input" id="fc-deck-select" onchange="changeFlashcardDeck(this.value)" aria-label="Карточка жинағы">
+            <option value="due">Бүгінгі қайталау (Due)</option>
+            <option value="unlocked">Ашылған сөздер</option>
+            <option value="all">Барлық 30 күн (240 сөз)</option>
+          </select>
+          <div class="flex-wrap"><span class="badge badge-primary" id="fc-queue-badge">Кезекте: 0</span><span class="badge badge-success" id="fc-learned-badge">Жатталған: 0</span></div>
+        </div>
+        <div id="fc-stage-body"></div>
+      </div>
+    </section>
+
+    <!-- 5. DIALOGUES -->
+    <section id="view-dialogues" class="section-view">
+      <div class="section-head"><div><h2 class="section-title">Күнделікті өмірлік диалогтар</h2><p class="section-subtitle">Әр сөйлемді тыңдап, дауыстап қайталаңыз. Дыбыс браузердің ағылшын дауысымен оқылады.</p></div></div>
+      <div class="filter-pills" id="dialogue-tabs"></div>
+      <div class="card">
+        <div class="flex-between mb-4">
+          <div><h3 id="dlg-title" style="font-size:1.2rem;"></h3><p id="dlg-subtitle" class="sec-txt" style="font-size:.9rem;"></p></div>
+          <div class="flex-wrap">
+            <button class="btn btn-outline btn-sm" id="dlg-speed-btn" onclick="toggleSpeechRate()">Жылдамдық: 0.9x</button>
+            <button class="btn btn-outline btn-sm" id="dlg-tr-btn" onclick="toggleDialogueTranslations()">Аударманы жасыру</button>
+            <button class="btn btn-primary btn-sm" onclick="playAllDialogueLines()">🔊 Толық тыңдау</button>
+          </div>
+        </div>
+        <div class="dialogue-list" id="dlg-lines"></div>
+      </div>
+    </section>
+
+    <!-- 6. SPEAKING -->
+    <section id="view-speaking" class="section-view">
+      <div class="section-head">
+        <div><h2 class="section-title">Сөйлеу тәжірибесі — Repeat after me</h2><p class="section-subtitle">Сөйлемді тыңдаңыз, дауыстап кемінде 2 рет қайталаңыз және «Дауыстап айттым» белгісін қойыңыз.</p></div>
+        <span class="badge badge-success" id="speaking-count-badge">Айтылған: 0 / 24</span>
+      </div>
+      <div class="filter-pills" id="speaking-filters">
+        <button class="pill-tab active" data-level="all" onclick="setSpeakingFilter('all')">Барлығы</button>
+        <button class="pill-tab" data-level="A1" onclick="setSpeakingFilter('A1')">A1</button>
+        <button class="pill-tab" data-level="A2" onclick="setSpeakingFilter('A2')">A2</button>
+        <button class="pill-tab" data-level="B1" onclick="setSpeakingFilter('B1')">B1</button>
+        <button class="btn btn-outline btn-sm" id="spk-speed-btn" onclick="toggleSpeechRate()">Жылдамдық: 0.9x</button>
+      </div>
+      <div class="card speaking-spotlight" id="speaking-spotlight"></div>
+      <div class="speaking-list" id="speaking-list"></div>
+    </section>
+
+    <!-- 7. TIPS -->
+    <section id="view-tips" class="section-view">
+      <div class="section-head"><div><h2 class="section-title">Ағылшын тілін тез үйренуге арналған 8 кеңес</h2><p class="section-subtitle">Нақты нәтиже беретін тәжірибелік әдістер және күнделікті мысалдар.</p></div></div>
+      <div class="tips-grid" id="tips-grid"></div>
+    </section>
+
+    <!-- 8. PROGRESS -->
+    <section id="view-progress" class="section-view">
+      <div class="section-head">
+        <div><h2 class="section-title">Менің прогресім</h2><p class="section-subtitle">Барлық нәтижеңіз осы құрылғыда сақталады (localStorage).</p></div>
+        <button class="btn btn-outline btn-sm" onclick="resetProgress()" style="color:var(--err); border-color:#fecaca;">Прогресті нөлдеу</button>
+      </div>
+      <div class="stats-grid" id="progress-stats"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="mb-3">30 күндік жол картасы</h3>
+          <div class="flex-between mb-2" style="font-weight:700;"><span>Жалпы орындалу</span><span id="prog-pct">0%</span></div>
+          <div class="progress-track mb-4" style="height:14px;"><div class="progress-fill green" id="prog-overall-bar" style="width:0%"></div></div>
+          <div style="display:grid; gap:12px;" id="prog-level-bars"></div>
+        </div>
+        <div class="card">
+          <div class="flex-between"><h3>Соңғы 7 күндегі белсенділік</h3><span class="badge badge-primary" id="prog-today-min">Бүгін: 0 мин</span></div>
+          <div class="bar-chart" id="prog-weekly-chart"></div>
+        </div>
+      </div>
+      <div class="card mt-4"><h3 class="mb-3">Аралық қайталау (Spaced Repetition) күйі</h3><div class="srs-grid" id="prog-srs-breakdown"></div></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Мобильді мәзір">
+    <button class="bnav-btn active" data-route="home" onclick="navigate('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Басты</span></button>
+    <button class="bnav-btn" data-route="plan" onclick="navigate('plan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>30 күн</span></button>
+    <button class="bnav-btn" data-route="flashcards" onclick="navigate('flashcards')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg><span>Карточка</span><span class="bnav-badge hidden" id="mobile-due-badge">0</span></button>
+    <button class="bnav-btn" data-route="speaking" onclick="navigate('speaking')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg><span>Сөйлеу</span></button>
+    <button class="bnav-btn" id="mobile-more-btn" onclick="toggleMobileDrawer(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>Мәзір</span></button>
+  </nav>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleMobileDrawer(false)"></div>
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Барлық бөлімдер">
+    <div class="drawer-handle"></div>
+    <div class="flex-between mb-3"><strong>Барлық бөлімдер</strong><button class="btn btn-outline btn-sm" onclick="toggleMobileDrawer(false)">Жабу</button></div>
+    <div class="drawer-grid">
+      <button class="drawer-item" data-route="test" onclick="navigate('test'); toggleMobileDrawer(false)">🎯 Деңгей тесті</button>
+      <button class="drawer-item" data-route="dialogues" onclick="navigate('dialogues'); toggleMobileDrawer(false)">💬 Диалогтар</button>
+      <button class="drawer-item" data-route="tips" onclick="navigate('tips'); toggleMobileDrawer(false)">💡 Кеңестер (8)</button>
+      <button class="drawer-item" data-route="progress" onclick="navigate('progress'); toggleMobileDrawer(false)">📊 Прогресс</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const w = (en, kk, tr, exEn, exKk) => ({ en, kk, tr, exEn, exKk });
+const ln = (sp, en, kk) => ({ sp, en, kk });
+
+// 1. 30-DAY CURRICULUM (A1: 1-10, A2: 11-20, B1: 21-30)
+const DAYS_DATA = [
+  { day: 1, level: "A1", titleKk: "Сәлемдесу және танысу", titleEn: "Greetings & Introductions",
+    words: [
+      w("Hello", "Сәлем", "хэ-лоу", "Hello! How are you?", "Сәлем! Қалың қалай?"),
+      w("Good morning", "Қайырлы таң", "гуд мор-ниң", "Good morning, everyone!", "Баршаңызға қайырлы таң!"),
+      w("My name is...", "Менің атым...", "май нэйм из", "My name is Arman.", "Менің атым — Арман."),
+      w("Nice to meet you", "Танысқаныма қуаныштымын", "найс ту мит ю", "Nice to meet you, Aliya!", "Танысқаныма қуаныштымын, Әлия!"),
+      w("I am fine", "Мен жақсымын", "ай эм файн", "I am fine, thank you.", "Мен жақсымын, рақмет."),
+      w("Thank you", "Рақмет", "сәңк ю", "Thank you for your help.", "Көмегіңізге рақмет."),
+      w("Please", "Өтінемін / Мархабат", "плиз", "Speak slowly, please.", "Баяу сөйлеңізші, өтінемін."),
+      w("Goodbye", "Сау болыңыз", "гуд-бай", "Goodbye! See you tomorrow.", "Сау болыңыз! Ертең кездескенше.")
+    ],
+    dialogue: { titleKk: "Алғашқы танысу", lines: [
+      ln("A", "Hello! My name is Arman. What is your name?", "Сәлем! Менің атым — Арман. Сіздің атыңыз кім?"),
+      ln("B", "Hi, Arman! I am Aliya. Nice to meet you.", "Сәлем, Арман! Мен Әлиямын. Танысқаныма қуаныштымын."),
+      ln("A", "Where are you from?", "Сіз қайдансыз?"),
+      ln("B", "I am from Astana. And you?", "Мен Астанаданмын. Ал сіз ше?")
+    ]},
+    grammar: { titleKk: "«To be» етістігі (am / is / are)", ruleKk: "Ағылшын тілінде «мен ...-мын, ол ...» дегенде етістік міндетті түрде қойылады: I am, He/She/It is, You/We/They are.", examples: [{ en: "I am a beginner.", kk: "Мен жаңадан бастаушымын." }, { en: "She is my friend.", kk: "Ол — менің досым." }] },
+    speaking: { promptKk: "Өзіңізді дауыстап таныстырыңыз: атыңыз бен қалаңызды айтыңыз.", modelEn: "Hello! My name is Aidar. I am from Almaty. Nice to meet you!", modelKk: "Сәлем! Менің атым — Айдар. Мен Алматыданмын. Танысқаныма қуаныштымын!" }
+  },
+  { day: 2, level: "A1", titleKk: "Отбасы және адамдар", titleEn: "Family & People",
+    words: [
+      w("Family", "Отбасы", "фэ-ми-ли", "I have a big family.", "Менің үлкен отбасым бар."),
+      w("Mother", "Ана", "ма-зәр", "My mother is very kind.", "Менің анам өте мейірімді."),
+      w("Father", "Әке", "фа-зәр", "My father works in a bank.", "Менің әкем банкте жұмыс істейді."),
+      w("Brother", "Аға / Іні", "бра-зәр", "My brother lives in Shymkent.", "Ағам Шымкентте тұрады."),
+      w("Sister", "Әпке / Қарындас", "сис-тәр", "I have one sister.", "Менің бір әпкем бар."),
+      w("Friend", "Дос", "френд", "He is my best friend.", "Ол — менің ең жақын досым."),
+      w("Child", "Бала", "чайлд", "The child is happy.", "Бала қуанышты."),
+      w("Together", "Бірге", "ту-ге-зәр", "We eat dinner together.", "Біз кешкі асты бірге ішеміз.")
+    ],
+    dialogue: { titleKk: "Отбасы туралы әңгіме", lines: [
+      ln("A", "Do you have a big family?", "Сенің отбасың үлкен бе?"),
+      ln("B", "Yes, I have two brothers and one sister.", "Иә, менің екі бауырым және бір әпкем бар."),
+      ln("A", "Where do your parents live?", "Ата-анаң қайда тұрады?"),
+      ln("B", "They live in Karaganda.", "Олар Қарағандыда тұрады.")
+    ]},
+    grammar: { titleKk: "Тәуелдік есімдіктер (My / Your / His / Her)", ruleKk: "Кімдікі екенін айту үшін: my (менің), your (сенің), his (оның — ер), her (оның — әйел), our (біздің).", examples: [{ en: "My sister is a doctor.", kk: "Менің әпкем — дәрігер." }, { en: "His name is Timur.", kk: "Оның аты — Тимур." }] },
+    speaking: { promptKk: "Отбасыңызда неше адам бар екенін дауыстап айтып көріңіз.", modelEn: "I have a small family. I live with my mother, father, and sister.", modelKk: "Менің отбасым шағын. Мен анаммен, әкеммен және қарындасыммен тұрамын." }
+  },
+  { day: 3, level: "A1", titleKk: "Уақыт және сандар", titleEn: "Time & Numbers",
+    words: [
+      w("Today", "Бүгін", "ту-дэй", "Today is a good day.", "Бүгін жақсы күн."),
+      w("Tomorrow", "Ертең", "ту-мо-роу", "Let us meet tomorrow.", "Ертең кездесейік."),
+      w("Morning", "Таң", "мор-ниң", "I drink tea in the morning.", "Мен таңертең шай ішемін."),
+      w("Evening", "Кеш", "ив-ниң", "We study in the evening.", "Біз кешке оқимыз."),
+      w("Minute", "Минут", "ми-нит", "Wait five minutes, please.", "Бес минут күте тұрыңызшы."),
+      w("Hour", "Сағат (уақыт)", "ау-әр", "The lesson takes one hour.", "Сабақ бір сағатқа созылады."),
+      w("Early", "Ерте", "өр-ли", "I wake up early.", "Мен ерте оянамын."),
+      w("Late", "Кеш", "лэйт", "Sorry, I am late.", "Кешіріңіз, мен кешігіп қалдым.")
+    ],
+    dialogue: { titleKk: "Сағат неше болды?", lines: [
+      ln("A", "Excuse me, what time is it now?", "Кешіріңіз, қазір сағат неше?"),
+      ln("B", "It is nine thirty in the morning.", "Қазір таңғы тоғыз жарым."),
+      ln("A", "Thank you! My bus is at ten o'clock.", "Рақмет! Автобусым сағат онда."),
+      ln("B", "You have thirty minutes. Have a nice day!", "Сізде отыз минут бар. Күніңіз сәтті өтсін!")
+    ]},
+    grammar: { titleKk: "Уақыт алдында «at» және «in»", ruleKk: "Нақты сағат алдында «at» (at 8 o'clock), ал тәулік бөліктерімен «in» жүреді (in the morning, in the evening).", examples: [{ en: "I start work at nine o'clock.", kk: "Мен жұмысты сағат тоғызда бастаймын." }, { en: "She reads books in the evening.", kk: "Ол кешке кітап оқиды." }] },
+    speaking: { promptKk: "Таңертең сағат нешеде оянып, кешке не істейтініңізді айтыңыз.", modelEn: "I wake up at seven o'clock in the morning. I study English in the evening.", modelKk: "Мен таңғы сағат жетіде оянамын. Кешке ағылшын тілін оқимын." }
+  },
+  { day: 4, level: "A1", titleKk: "Тамақ және сусындар", titleEn: "Food & Drinks",
+    words: [
+      w("Water", "Су", "уо-тәр", "Can I have some water?", "Су ішуге бола ма?"),
+      w("Tea", "Шай", "ти", "I like hot tea with milk.", "Мен сүт қосылған ыстық шайды жақсы көремін."),
+      w("Coffee", "Кофе", "ко-фи", "One black coffee, please.", "Бір қара кофе беріңізші."),
+      w("Bread", "Нан", "бред", "This bread is fresh.", "Бұл нан жаңа піскен."),
+      w("Apple", "Алма", "э-пл", "I eat an apple every day.", "Мен күн сайын бір алма жеймін."),
+      w("Breakfast", "Таңғы ас", "брек-фәст", "Breakfast is ready.", "Таңғы ас дайын."),
+      w("Hungry", "Аш / Қарны аш", "хаң-гри", "I am very hungry.", "Менің қарным қатты ашты."),
+      w("Delicious", "Дәмді", "ди-ли-шәс", "The soup is delicious!", "Сорпа өте дәмді екен!")
+    ],
+    dialogue: { titleKk: "Таңғы ас үстінде", lines: [
+      ln("A", "Good morning! Are you hungry?", "Қайырлы таң! Қарның ашты ма?"),
+      ln("B", "Yes, a little. What do we have for breakfast?", "Иә, сәл. Таңғы асқа не бар?"),
+      ln("A", "We have fresh bread, cheese, and hot tea.", "Жаңа піскен нан, ірімшік және ыстық шай бар."),
+      ln("B", "Great! Tea and bread, please.", "Тамаша! Шай мен нан берші.")
+    ]},
+    grammar: { titleKk: "«A / An» артиклі (бір зат)", ruleKk: "Бір ғана саналатын затты атағанда дауыссыз дыбыс алдында «a» (a cup), дауысты дыбыс алдында «an» (an apple) қолданылады.", examples: [{ en: "I want an apple and a banana.", kk: "Мен алма мен банан жегім келеді." }, { en: "This is a good cafe.", kk: "Бұл — жақсы дәмхана." }] },
+    speaking: { promptKk: "Таңғы асқа не ішіп-жейтініңізді дауыстап айтыңыз.", modelEn: "For breakfast, I drink tea with milk and eat fresh bread.", modelKk: "Таңғы асқа мен сүтті шай ішіп, жаңа нан жеймін." }
+  },
+  { day: 5, level: "A1", titleKk: "Қалада бағдар табу", titleEn: "Places in the City",
+    words: [
+      w("City", "Қала", "си-ти", "Almaty is a green city.", "Алматы — жасыл қала."),
+      w("Street", "Көше", "стрит", "I live on Abai Street.", "Мен Абай көшесінде тұрамын."),
+      w("Shop", "Дүкен", "шоп", "The shop opens at nine.", "Дүкен сағат тоғызда ашылады."),
+      w("School", "Мектеп", "скул", "The school is near our house.", "Мектеп біздің үйдің жанында."),
+      w("Park", "Саябақ", "парк", "Let us walk in the park.", "Саябақта серуендейік."),
+      w("Hospital", "Аурухана", "хос-пи-тл", "Where is the nearest hospital?", "Ең жақын аурухана қайда?"),
+      w("Near", "Жақын", "ни-әр", "The bank is near here.", "Банк осы маңайда жақын."),
+      w("Far", "Алыс", "фар", "Is the station far from here?", "Вокзал бұл жерден алыс па?")
+    ],
+    dialogue: { titleKk: "Жол сұрау", lines: [
+      ln("A", "Excuse me, is there a pharmacy near here?", "Кешіріңіз, осы маңда дәріхана бар ма?"),
+      ln("B", "Yes, it is on the next street, near the park.", "Иә, келесі көшеде, саябақтың жанында."),
+      ln("A", "Is it far to walk?", "Жаяу баруға алыс па?"),
+      ln("B", "No, only five minutes on foot.", "Жоқ, жаяу небәрі бес минут.")
+    ]},
+    grammar: { titleKk: "«There is / There are» құрылымы", ruleKk: "Бір жерде бір нәрсенің бар екенін айту үшін: жекеше түрде «There is...», көпше түрде «There are...» қолданамыз.", examples: [{ en: "There is a nice park in our city.", kk: "Біздің қалада әдемі саябақ бар." }, { en: "There are two shops on this street.", kk: "Бұл көшеде екі дүкен бар." }] },
+    speaking: { promptKk: "Үйіңіздің немесе жұмысыңыздың жанында не бар екенін айтыңыз.", modelEn: "There is a shop and a small park near my house.", modelKk: "Менің үйімнің жанында дүкен және шағын саябақ бар." }
+  },
+  { day: 6, level: "A1", titleKk: "Сауда және бағалар", titleEn: "Shopping & Prices",
+    words: [
+      w("Price", "Баға", "прайс", "What is the price of this bag?", "Мына сөмкенің бағасы қанша?"),
+      w("Cheap", "Арзан", "чип", "These apples are cheap.", "Мына алмалар арзан екен."),
+      w("Expensive", "Қымбат", "икс-пен-сив", "This phone is too expensive.", "Бұл телефон тым қымбат."),
+      w("Money", "Ақша", "ма-ни", "I need some money.", "Маған біраз ақша керек."),
+      w("Cash", "Қолма-қол ақша", "кэш", "Can I pay in cash?", "Қолма-қол ақшамен төлеуге бола ма?"),
+      w("Card", "Карта", "кард", "I always pay by card.", "Мен әрқашан картамен төлеймін."),
+      w("Buy", "Сатып алу", "бай", "I want to buy a jacket.", "Мен күрте сатып алғым келеді."),
+      w("Bag", "Сөмке / Пакет", "бэг", "Do you need a bag?", "Сізге пакет керек пе?")
+    ],
+    dialogue: { titleKk: "Баға сұрау", lines: [
+      ln("A", "How much is this notebook?", "Мына дәптер қанша тұрады?"),
+      ln("B", "It is five dollars.", "Бес доллар тұрады."),
+      ln("A", "Okay, I will take two. Can I pay by card?", "Жақсы, екеуін аламын. Картамен төлеуге бола ма?"),
+      ln("B", "Yes, of course. Here is your bag.", "Иә, әрине. Міне, пакетіңіз.")
+    ]},
+    grammar: { titleKk: "Баға сұрау: «How much is / are...?»", ruleKk: "Бір заттың бағасын сұрағанда «How much is this?», ал көп зат болса «How much are these?» дейміз.", examples: [{ en: "How much is this cup of tea?", kk: "Мына бір шыны шай қанша тұрады?" }, { en: "How much are these shoes?", kk: "Мына аяқкиім қанша тұрады?" }] },
+    speaking: { promptKk: "Дүкенде заттың бағасын сұрап, картамен төлейтініңізді айтыңыз.", modelEn: "Excuse me, how much is this? I would like to pay by card, please.", modelKk: "Кешіріңіз, бұл қанша тұрады? Картамен төлегім келеді." }
+  },
+  { day: 7, level: "A1", titleKk: "Ауа райы және жыл мезгілдері", titleEn: "Weather & Seasons",
+    words: [
+      w("Weather", "Ауа райы", "уэ-зәр", "The weather is nice today.", "Бүгін ауа райы тамаша."),
+      w("Sun", "Күн", "сан", "The sun is shining.", "Күн жарқырап тұр."),
+      w("Rain", "Жаңбыр", "рэйн", "Take an umbrella for the rain.", "Жаңбырға қолшатыр ала кетіңіз."),
+      w("Snow", "Қар", "сноу", "There is a lot of snow in winter.", "Қыста қар көп жауады."),
+      w("Cold", "Суық", "коулд", "It is very cold outside.", "Дала өте суық."),
+      w("Warm", "Жылы", "уорм", "Spring is warm and green.", "Көктем жылы әрі жасыл."),
+      w("Wind", "Жел", "уинд", "The wind is strong today.", "Бүгін жел қатты."),
+      w("Summer", "Жаз", "са-мәр", "Summer is my favorite season.", "Жаз — менің сүйікті мезгілім.")
+    ],
+    dialogue: { titleKk: "Ауа райы туралы", lines: [
+      ln("A", "What is the weather like today?", "Бүгін ауа райы қандай?"),
+      ln("B", "It is sunny and warm, no wind.", "Күн ашық және жылы, жел жоқ."),
+      ln("A", "That is great! Let us go outside.", "Тамаша! Далаға шығайық."),
+      ln("B", "Good idea! I love warm days.", "Жақсы ой! Мен жылы күндерді жақсы көремін.")
+    ]},
+    grammar: { titleKk: "Ауа райын сипаттау: «It is...»", ruleKk: "Табиғат пен ауа райын айтқанда сөйлем «It is...» сөзімен басталады: It is cold (Суық), It is sunny (Күн ашық).", examples: [{ en: "It is warm today.", kk: "Бүгін күн жылы." }, { en: "It is raining now.", kk: "Қазір жаңбыр жауып тұр." }] },
+    speaking: { promptKk: "Бүгінгі ауа райын және сүйікті жыл мезгіліңізді сипаттаңыз.", modelEn: "Today it is cool and sunny. My favorite season is summer because it is warm.", modelKk: "Бүгін салқын әрі күн ашық. Менің сүйікті мезгілім — жаз, өйткені ол жылы." }
+  },
+  { day: 8, level: "A1", titleKk: "Үй және бөлмелер", titleEn: "Home & Rooms",
+    words: [
+      w("Room", "Бөлме", "рум", "My room is bright and cozy.", "Менің бөлмем жарық әрі жайлы."),
+      w("Kitchen", "Ас үй", "кит-чин", "We cook in the kitchen.", "Біз ас үйде тамақ пісіреміз."),
+      w("Bed", "Кереует", "бед", "The bed is soft.", "Кереует жұмсақ."),
+      w("Table", "Үстел", "тэй-бл", "The book is on the table.", "Кітап үстелдің үстінде жатыр."),
+      w("Chair", "Орындық", "че-әр", "Please sit on this chair.", "Мына орындыққа отырыңыз."),
+      w("Window", "Терезе", "уин-доу", "Open the window, please.", "Терезені ашыңызшы, өтінемін."),
+      w("Door", "Есік", "дор", "Close the door quietly.", "Есікті ақырын жабыңыз."),
+      w("Clean", "Таза", "клин", "Our apartment is clean.", "Біздің пәтеріміз таза.")
+    ],
+    dialogue: { titleKk: "Жаңа пәтер", lines: [
+      ln("A", "How many rooms are in your apartment?", "Пәтеріңізде неше бөлме бар?"),
+      ln("B", "There are two rooms and a big kitchen.", "Екі бөлме және үлкен ас үй бар."),
+      ln("A", "Do you have a balcony?", "Балконыңыз бар ма?"),
+      ln("B", "Yes, with a nice view from the window.", "Иә, терезеден әдемі көрініс ашылады.")
+    ]},
+    grammar: { titleKk: "Орын предлогтары (in / on / under)", ruleKk: "Заттың орнын көрсету үшін: in — ішінде, on — үстінде, under — астында, next to — жанында.", examples: [{ en: "The phone is on the table.", kk: "Телефон үстелдің үстінде жатыр." }, { en: "My keys are in the bag.", kk: "Менің кілттерім сөмкенің ішінде." }] },
+    speaking: { promptKk: "Өз бөлмеңіздегі 3 заттың қайда тұрғанын айтып беріңіз.", modelEn: "In my room, there is a table near the window and a laptop on the table.", modelKk: "Менің бөлмемде терезенің жанында үстел, ал үстелдің үстінде ноутбук бар." }
+  },
+  { day: 9, level: "A1", titleKk: "Хобби және бос уақыт", titleEn: "Hobbies & Free Time",
+    words: [
+      w("Music", "Музыка", "мью-зик", "I listen to music every day.", "Мен күн сайын музыка тыңдаймын."),
+      w("Book", "Кітап", "бук", "I am reading a good book.", "Мен жақсы кітап оқып жатырмын."),
+      w("Movie", "Фильм", "му-ви", "Let us watch a movie tonight.", "Бүгін кешке фильм көрейік."),
+      w("Sport", "Спорт", "спорт", "Sport gives me energy.", "Спорт маған қуат береді."),
+      w("Walk", "Серуендеу", "уок", "We walk after dinner.", "Біз кешкі астан кейін серуендейміз."),
+      w("Read", "Оқу", "рид", "Do you like to read?", "Сізге оқыған ұнай ма?"),
+      w("Listen", "Тыңдау", "ли-сн", "Listen to this song!", "Мына әнді тыңдап көрші!"),
+      w("Free time", "Бос уақыт", "фри тайм", "In my free time, I cook.", "Бос уақытымда тамақ пісіремін.")
+    ],
+    dialogue: { titleKk: "Бос уақытта не істейсің?", lines: [
+      ln("A", "What do you do in your free time?", "Бос уақытыңда не істейсің?"),
+      ln("B", "I like playing football and listening to music.", "Маған футбол ойнау және музыка тыңдау ұнайды."),
+      ln("A", "Do you watch English movies?", "Ағылшынша фильмдер көресің бе?"),
+      ln("B", "Yes, with subtitles! It helps a lot.", "Иә, субтитрмен! Ол қатты көмектеседі.")
+    ]},
+    grammar: { titleKk: "«Like + етістік-ing» (Ұнату)", ruleKk: "Не істегенді ұнататыныңызды айту үшін «I like» сөзінен кейін етістікке «-ing» қосыңыз: I like reading.", examples: [{ en: "I like learning English.", kk: "Маған ағылшын тілін үйренген ұнайды." }, { en: "He likes walking in the morning.", kk: "Ол таңертең серуендегенді жақсы көреді." }] },
+    speaking: { promptKk: "Бос уақытыңызда не істегенді ұнататыныңызды айтыңыз.", modelEn: "In my free time, I like reading books, walking in the park, and learning English.", modelKk: "Бос уақытымда кітап оқығанды, саябақта серуендегенді және ағылшын үйренгенді ұнатамын." }
+  },
+  { day: 10, level: "A1", titleKk: "Күнделікті істер (A1 қорытынды)", titleEn: "Daily Routine",
+    words: [
+      w("Wake up", "Ояну", "уэйк ап", "I wake up at seven.", "Мен жетіде оянамын."),
+      w("Work", "Жұмыс істеу", "уөрк", "She works from home.", "Ол үйден жұмыс істейді."),
+      w("Study", "Оқу / Үйрену", "ста-ди", "I study fifteen minutes a day.", "Мен күніне он бес минут оқимын."),
+      w("Cook", "Тамақ пісіру", "кук", "We cook dinner at home.", "Біз кешкі асты үйде пісіреміз."),
+      w("Rest", "Демалу", "рест", "You need to rest now.", "Саған қазір демалу керек."),
+      w("Sleep", "Ұйықтау", "слип", "I sleep eight hours.", "Мен сегіз сағат ұйықтаймын."),
+      w("Always", "Әрқашан", "ол-уэйз", "He is always on time.", "Ол әрқашан уақытында келеді."),
+      w("Every day", "Күн сайын", "эв-ри дэй", "Practice speaking every day.", "Күн сайын сөйлеп жаттығыңыз.")
+    ],
+    dialogue: { titleKk: "Менің күн тәртібім", lines: [
+      ln("A", "What is your normal day like?", "Сенің әдеттегі күнің қалай өтеді?"),
+      ln("B", "I wake up at 7, eat breakfast, and go to work.", "Мен 7-де оянып, таңғы ас ішіп, жұмысқа барамын."),
+      ln("A", "When do you study English?", "Ағылшынды қашан оқисың?"),
+      ln("B", "I practice for 15 minutes every evening.", "Мен күн сайын кешке 15 минут жаттығамын.")
+    ]},
+    grammar: { titleKk: "Present Simple: He / She / It + «-s»", ruleKk: "Күнделікті әрекетте I/You/We/They-дан кейін етістік өзгермейді (I work). Ал He/She/It-тен кейін «-s» жалғанады (She works).", examples: [{ en: "I study English every day.", kk: "Мен күн сайын ағылшын тілін оқимын." }, { en: "My brother studies in the morning.", kk: "Менің ағам таңертең оқиды." }] },
+    speaking: { promptKk: "Өз күніңізді 3 қысқа сөйлеммен сипаттап беріңіз (A1 деңгейін аяқтау!).", modelEn: "I wake up early and drink tea. During the day I work. In the evening I rest and study English.", modelKk: "Мен ерте оянып, шай ішемін. Күндіз жұмыс істеймін. Кешке демалып, ағылшын оқимын." }
+  },
+  { day: 11, level: "A2", titleKk: "Әуежайда", titleEn: "At the Airport",
+    words: [
+      w("Airport", "Әуежай", "э-әр-порт", "We arrived at the airport early.", "Біз әуежайға ерте келдік."),
+      w("Ticket", "Билет", "ти-кит", "Here is my ticket.", "Міне, менің билетім."),
+      w("Passport", "Төлқұжат", "пас-порт", "Please show your passport.", "Төлқұжатыңызды көрсетіңізші."),
+      w("Flight", "Әуе рейсі", "флайт", "Our flight is on time.", "Біздің рейсіміз уақытында ұшады."),
+      w("Gate", "Шығу есігі (Гейт)", "гэйт", "Go to gate number twelve.", "Он екінші шығу есігіне барыңыз."),
+      w("Luggage", "Жүк (Багаж)", "ла-гидж", "I have one piece of luggage.", "Менің бір сөмке жүгім бар."),
+      w("Boarding pass", "Отырғызу талоны", "бор-диң пас", "Keep your boarding pass ready.", "Отырғызу талоныңызды дайын ұстаңыз."),
+      w("Delay", "Кешігу / Кідіріс", "ди-лэй", "Is there any flight delay?", "Рейсте кешігу бар ма?")
+    ],
+    dialogue: { titleKk: "Тіркеу үстелінде", lines: [
+      ln("A", "Good afternoon! Your passport and ticket, please.", "Қайырлы күн! Төлқұжатыңыз бен билетіңізді беріңізші."),
+      ln("B", "Here you are. Can I have a window seat?", "Мінекей. Терезе жанындағы орынды алуға бола ма?"),
+      ln("A", "Sure. Here is your boarding pass. Gate 7.", "Әрине. Міне, отырғызу талоныңыз. 7-шығу есігі."),
+      ln("B", "Thank you very much!", "Көп рақмет!")
+    ]},
+    grammar: { titleKk: "Сыпайы өтініш: «Can I have...?»", ruleKk: "Әуежайда немесе дәмханада бір нәрсе сұрағанда «Give me» емес, сыпайы «Can I have...?» тіркесін қолданыңыз.", examples: [{ en: "Can I have a window seat, please?", kk: "Терезе жанынан орын беруіңізге бола ма?" }, { en: "Can I check my luggage here?", kk: "Жүгімді осында өткізуге бола ма?" }] },
+    speaking: { promptKk: "Әуежайда билет пен терезе жанындағы орынды сұрап көріңіз.", modelEn: "Hello! Here is my passport. Can I have a window seat and check in my luggage?", modelKk: "Сәлеметсіз бе! Міне төлқұжатым. Терезе жанынан орын алып, жүгімді өткізе аламын ба?" }
+  },
+  { day: 12, level: "A2", titleKk: "Қонақүйде", titleEn: "At the Hotel",
+    words: [
+      w("Hotel", "Қонақүй", "хоу-тел", "The hotel is in the center.", "Қонақүй орталықта орналасқан."),
+      w("Reservation", "Бронь", "ре-зәр-вэй-шн", "I have a reservation for two nights.", "Менде екі түнге бронь бар."),
+      w("Key", "Кілт", "ки", "Here is your room key.", "Міне, бөлмеңіздің кілті."),
+      w("Floor", "Қабат", "флор", "Your room is on the third floor.", "Сіздің бөлмеңіз үшінші қабатта."),
+      w("Towel", "Сүлгі", "тау-әл", "Could we get extra towels?", "Қосымша сүлгілер бере аласыз ба?"),
+      w("Included", "Қосылған", "ин-клу-дид", "Is breakfast included?", "Таңғы ас бағасына кіре ме?"),
+      w("Check in", "Тіркеліп кіру", "чек ин", "We can check in at two p.m.", "Біз сағат 14:00-де кіре аламыз."),
+      w("Check out", "Шығу / Босату", "чек аут", "Check-out time is twelve o'clock.", "Бөлмені босату уақыты — сағат 12.")
+    ],
+    dialogue: { titleKk: "Қонақүйге орналасу", lines: [
+      ln("A", "Welcome! How can I help you?", "Қош келдіңіз! Қалай көмектесе аламын?"),
+      ln("B", "Hi, I have a reservation under the name Serik.", "Сәлеметсіз бе, Серік атына бронь бар еді."),
+      ln("A", "Found it! Room 304 on the third floor. Breakfast is from 7 to 10.", "Табылды! Үшінші қабаттағы 304-бөлме. Таңғы ас 7-ден 10-ға дейін."),
+      ln("B", "Thank you. What is the Wi-Fi password?", "Рақмет. Wi-Fi құпиясөзі қандай?")
+    ]},
+    grammar: { titleKk: "Сыпайы сұрақ: «Could you / Could I...?»", ruleKk: "«Could» сөзі «Can»-ға қарағанда сыпайырақ естіледі. Қызметкерге жүгінгенде өте ыңғайлы.", examples: [{ en: "Could you give me the Wi-Fi password?", kk: "Маған Wi-Fi құпиясөзін бере аласыз ба?" }, { en: "Could I check out one hour later?", kk: "Бөлмені бір сағатқа кеш босатуға бола ма?" }] },
+    speaking: { promptKk: "Қонақүйде бронь барын айтып, таңғы ас пен Wi-Fi туралы сұраңыз.", modelEn: "Hello, I have a reservation. Is breakfast included, and could you tell me the Wi-Fi password?", modelKk: "Сәлеметсіз бе, менде бронь бар. Таңғы ас бағасына кіре ме және Wi-Fi құпиясөзін айтасыз ба?" }
+  },
+  { day: 13, level: "A2", titleKk: "Дәрігерде және денсаулық", titleEn: "Health & Doctor",
+    words: [
+      w("Doctor", "Дәрігер", "док-тәр", "I need to see a doctor.", "Маған дәрігерге қаралу керек."),
+      w("Headache", "Бас ауруы", "хед-эйк", "I have a bad headache.", "Басым қатты ауырып тұр."),
+      w("Fever", "Қызу / Температура", "фи-вәр", "She has a high fever.", "Оның қызуы көтеріліп тұр."),
+      w("Medicine", "Дәрі", "ме-ди-син", "Take this medicine after meals.", "Бұл дәріні тамақтан кейін ішіңіз."),
+      w("Pharmacy", "Дәріхана", "фар-ма-си", "I bought vitamins at the pharmacy.", "Мен дәріханадан дәрумендер сатып алдым."),
+      w("Pain", "Ауырсыну", "пэйн", "I feel pain in my back.", "Арқам ауырып тұрғанын сеземін."),
+      w("Healthy", "Дені сау / Пайдалы", "хел-си", "Eat healthy food every day.", "Күн сайын пайдалы тағам жеңіз."),
+      w("Feel better", "Өзін жақсы сезіну", "фил бе-тәр", "I hope you feel better soon!", "Тезірек жазылып кетуіңізді тілеймін!")
+    ],
+    dialogue: { titleKk: "Дәріханада", lines: [
+      ln("A", "Hello, how are you feeling today?", "Сәлеметсіз бе, бүгін өзіңізді қалай сезінесіз?"),
+      ln("B", "Not well. I have a sore throat and a headache.", "Онша емес. Тамағым және басым ауырып тұр."),
+      ln("A", "Try these tablets and drink warm water.", "Мына дәріні ішіп көріңіз және жылы су ішіңіз."),
+      ln("B", "Thank you. How many times a day?", "Рақмет. Күніне неше рет?")
+    ]},
+    grammar: { titleKk: "Кеңес беру: «Should / Shouldn't»", ruleKk: "Біреуге ақыл-кеңес бергенде «should» (керек / жөн) қолданамыз: You should rest (Демалуыңыз керек).", examples: [{ en: "You should drink more water.", kk: "Сізге көбірек су ішу керек." }, { en: "You shouldn't go out in the cold.", kk: "Суықта далаға шықпағаныңыз жөн." }] },
+    speaking: { promptKk: "Өзіңізді жайсыз сезінген кезде дәрігерге не айтатыныңызды қайталаңыз.", modelEn: "I have had a headache since morning. What medicine should I take?", modelKk: "Таңертеңнен бері басым ауырып тұр. Қандай дәрі ішуім керек?" }
+  },
+  { day: 14, level: "A2", titleKk: "Жұмыс және мамандықтар", titleEn: "Work & Professions",
+    words: [
+      w("Job", "Жұмыс / Қызмет", "джоб", "I really enjoy my job.", "Маған өз жұмысым қатты ұнайды."),
+      w("Office", "Кеңсе", "о-фис", "Our office is on the fifth floor.", "Біздің кеңсе бесінші қабатта."),
+      w("Meeting", "Жиналыс / Кездесу", "ми-тиң", "We have a meeting at ten.", "Сағат онда жиналысымыз бар."),
+      w("Colleague", "Әріптес", "ко-лиг", "My colleagues are friendly.", "Әріптестерім өте ақжарқын."),
+      w("Project", "Жоба", "про-джект", "We are finishing a new project.", "Біз жаңа жобаны аяқтап жатырмыз."),
+      w("Busy", "Қолы бос емес", "би-зи", "I am busy right now.", "Мен дәл қазір бос емеспін."),
+      w("Schedule", "Кесте", "ске-джул", "Let me check my schedule.", "Кестемді тексеріп алайын."),
+      w("Company", "Компания", "кам-па-ни", "He works for an IT company.", "Ол IT компанияда жұмыс істейді.")
+    ],
+    dialogue: { titleKk: "Мамандық туралы", lines: [
+      ln("A", "What do you do for a living?", "Қандай мамандық иесісіз (немен айналысасыз)?"),
+      ln("B", "I am a teacher. I teach math at school.", "Мен мұғаліммін. Мектепте математикадан сабақ беремін."),
+      ln("A", "Do you like your work?", "Жұмысыңыз өзіңізге ұнай ма?"),
+      ln("B", "Yes, it is busy, but very interesting.", "Иә, қарбалас, бірақ өте қызық.")
+    ]},
+    grammar: { titleKk: "Дәл қазір болып жатқан іс: Present Continuous", ruleKk: "Қазір сөйлеп тұрған сәтте болып жатқан әрекетке: am/is/are + етістік-ing қолданамыз.", examples: [{ en: "I am working on a report now.", kk: "Мен қазір есеппен жұмыс істеп жатырмын." }, { en: "They are having a meeting.", kk: "Олар жиналыс өткізіп жатыр." }] },
+    speaking: { promptKk: "Мамандығыңызды және қазір немен айналысып жатқаныңызды айтыңыз.", modelEn: "I work in a company. Today I am busy because we have an important meeting.", modelKk: "Мен компанияда жұмыс істеймін. Бүгін қолым бос емес, себебі маңызды жиналысымыз бар." }
+  },
+  { day: 15, level: "A2", titleKk: "Өткен демалыс күндері", titleEn: "Last Weekend",
+    words: [
+      w("Yesterday", "Кеше", "йес-тәр-дэй", "I went to the cinema yesterday.", "Мен кеше киноға бардым."),
+      w("Weekend", "Демалыс күндері", "уик-энд", "How was your weekend?", "Демалыс күндерің қалай өтті?"),
+      w("Visit", "Қонаққа бару / Көру", "ви-зит", "We visited our grandparents.", "Біз ата-әжемізге қонаққа бардық."),
+      w("Travel", "Саяхаттау", "трэ-вл", "They traveled to Turkistan.", "Олар Түркістанға саяхаттады."),
+      w("Watch", "Қарау / Көру", "уоч", "I watched a football match.", "Мен футбол матчын көрдім."),
+      w("Enjoy", "Ләззат алу / Ұнау", "ин-джой", "Did you enjoy the trip?", "Саяхат ұнады ма?"),
+      w("Forget", "Ұмыту", "фор-гет", "I forgot my umbrella.", "Мен қолшатырымды ұмытып кетіппін."),
+      w("Remember", "Еске алу / Есте сақтау", "ри-мем-бәр", "I remember that day well.", "Мен сол күнді жақсы есімде сақтаймын.")
+    ],
+    dialogue: { titleKk: "Демалыс қалай өтті?", lines: [
+      ln("A", "Hey! How was your weekend?", "Сәлем! Демалысың қалай өтті?"),
+      ln("B", "It was great! I visited the mountains with friends.", "Керемет өтті! Достарыммен тауға бардым."),
+      ln("A", "Did you take photos?", "Суретке түстіңдер ме?"),
+      ln("B", "Yes, we walked a lot and ate delicious food.", "Иә, көп жаяу жүрдік және дәмді тамақ жедік.")
+    ]},
+    grammar: { titleKk: "Өткен шақ: Past Simple (-ed және сұраулы «Did»)", ruleKk: "Дұрыс етістіктерге өткен шақта «-ed» қосылады (visited, watched). Сұрақ қою үшін сөйлем басына «Did» қоямыз.", examples: [{ en: "We visited a museum yesterday.", kk: "Біз кеше мұражайға бардық." }, { en: "Did you watch the movie?", kk: "Сен фильмді көрдің бе?" }] },
+    speaking: { promptKk: "Өткен демалыс күндері не істегеніңізді өткен шақта айтып беріңіз.", modelEn: "Last weekend, I rested at home, visited my parents, and watched a good movie.", modelKk: "Өткен демалыста үйде демалдым, ата-анама барып қайттым және жақсы фильм көрдім." }
+  },
+  { day: 16, level: "A2", titleKk: "Мейрамханада тапсырыс беру", titleEn: "At a Restaurant",
+    words: [
+      w("Menu", "Мәзір (Меню)", "ме-нью", "May I see the menu, please?", "Мәзірді көруге бола ма?"),
+      w("Order", "Тапсырыс беру", "ор-дәр", "Are you ready to order?", "Тапсырыс беруге дайынсыз ба?"),
+      w("Soup", "Сорпа", "суп", "I would like chicken soup.", "Мен тауық сорпасын алайын."),
+      w("Salad", "Салат", "сэ-ләд", "This salad is fresh and tasty.", "Мына салат жаңа әрі дәмді."),
+      w("Waiter", "Даяшы", "уэй-тәр", "The waiter was very polite.", "Даяшы өте сыпайы болды."),
+      w("Bill", "Есепшот (Счет)", "бил", "Could we have the bill, please?", "Есепшотты әкелесіз бе?"),
+      w("Dessert", "Десерт / Тәтті", "ди-зөрт", "What do you have for dessert?", "Десертке не бар?"),
+      w("Recommend", "Ұсыну / Кеңес беру", "ре-кә-менд", "What dish do you recommend?", "Қандай тағамды ұсынасыз?")
+    ],
+    dialogue: { titleKk: "Түскі асқа тапсырыс", lines: [
+      ln("A", "Good evening! Are you ready to order?", "Қайырлы кеш! Тапсырыс беруге дайынсыз ба?"),
+      ln("B", "Yes, I would like a vegetable salad and grilled fish.", "Иә, көкөніс салаты мен грильде піскен балық алғым келеді."),
+      ln("A", "Would you like anything to drink?", "Ішуге бірдеңе аласыз ба?"),
+      ln("B", "Just green tea with lemon, please.", "Тек лимон қосылған көк шай беріңізші.")
+    ]},
+    grammar: { titleKk: "«I would like...» — Сыпайы қалау", ruleKk: "Тапсырыс бергенде «I want» орнына «I would like...» (Мен ... алғым келеді) деу әлдеқайда мәдениетті естіледі.", examples: [{ en: "I would like a table for two.", kk: "Екі адамдық үстел алғым келеді." }, { en: "Would you like some dessert?", kk: "Десерт қалайсыз ба?" }] },
+    speaking: { promptKk: "Мейрамханада тағам мен сусынға тапсырыс беріп, есеп сұраңыз.", modelEn: "I would like chicken soup and green tea, please. And later, could we have the bill?", modelKk: "Маған тауық сорпасы мен көк шай беріңізші. Сосын есепшотты әкеле аласыз ба?" }
+  },
+  { day: 17, level: "A2", titleKk: "Көлік және саяхат", titleEn: "Transport & Directions",
+    words: [
+      w("Bus stop", "Аялдама", "бас стоп", "Wait at the bus stop.", "Аялдамада күтіңіз."),
+      w("Train", "Пойыз", "трэйн", "The train arrives at six.", "Пойыз сағат алтыда келеді."),
+      w("Taxi", "Такси", "тэк-си", "Let us take a taxi.", "Такси шақырайық."),
+      w("Station", "Вокзал / Станция", "стэй-шн", "The metro station is close.", "Метро станциясы жақын жерде."),
+      w("Left", "Сол жақ", "лефт", "Turn left at the corner.", "Бұрыштан солға бұрылыңыз."),
+      w("Right", "Оң жақ", "райт", "The bank is on your right.", "Банк оң жағыңызда орналасқан."),
+      w("Straight", "Түзу / Тура", "стрэйт", "Go straight for two blocks.", "Екі көше тура жүріңіз."),
+      w("Cross", "Кесіп өту", "крос", "Cross the street carefully.", "Көшені абайлап кесіп өтіңіз.")
+    ],
+    dialogue: { titleKk: "Метроға қалай барамын?", lines: [
+      ln("A", "Excuse me, how can I get to the train station?", "Кешіріңіз, теміржол вокзалына қалай жетуге болады?"),
+      ln("B", "Go straight ahead and turn right at the traffic light.", "Тура жүріңіз де, бағдаршамнан оңға бұрылыңыз."),
+      ln("A", "How long does it take?", "Қанша уақыт кетеді?"),
+      ln("B", "About ten minutes by bus, or twenty minutes walking.", "Автобуспен шамамен 10 минут, жаяу 20 минут.")
+    ]},
+    grammar: { titleKk: "Бұйрық райы және бағыт көрсету", ruleKk: "Бағыт түсіндіргенде сөйлем бірден етістіктен басталады: Go straight (Тура жүріңіз), Turn left (Солға бұрылыңыз).", examples: [{ en: "Turn right after the bridge.", kk: "Көпірден кейін оңға бұрылыңыз." }, { en: "Take bus number twelve.", kk: "Он екінші автобусқа отырыңыз." }] },
+    speaking: { promptKk: "Біреуге жақын жердегі станцияға қалай бару керектігін түсіндіріп көріңіз.", modelEn: "Go straight for five minutes, then turn left. The station is on your right.", modelKk: "Бес минут тура жүріңіз, содан кейін солға бұрылыңыз. Станция оң жағыңызда болады." }
+  },
+  { day: 18, level: "A2", titleKk: "Сезімдер және сипаттау", titleEn: "Feelings & Personality",
+    words: [
+      w("Happy", "Бақытты / Қуанышты", "хэ-пи", "I am so happy to see you!", "Сені көргеніме сондай қуаныштымын!"),
+      w("Tired", "Шаршаған", "тай-әрд", "I feel tired after work.", "Жұмыстан кейін шаршағанымды сеземін."),
+      w("Excited", "Қатты қуанған", "ик-сай-тид", "We are excited about the trip.", "Біз саяхатқа қатты қуанып отырмыз."),
+      w("Nervous", "Қобалжыған", "нөр-вәс", "Do not be nervous before speaking.", "Сөйлер алдында қобалжымаңыз."),
+      w("Kind", "Мейірімді", "кайнд", "People here are very kind.", "Бұл жердің адамдары өте мейірімді."),
+      w("Honest", "Адал / Шыншыл", "о-нист", "Thank you for being honest.", "Шыншыл болғаныңызға рақмет."),
+      w("Calm", "Сабырлы / Тыныш", "кам", "Stay calm and speak slowly.", "Сабырлы болып, баяу сөйлеңіз."),
+      w("Proud", "Мақтан тұтатын", "прауд", "You should be proud of yourself.", "Өзіңізбен мақтануыңыз керек.")
+    ],
+    dialogue: { titleKk: "Досыңның халін сұрау", lines: [
+      ln("A", "You look tired today. Everything okay?", "Бүгін шаршаңқы көрінесің. Бәрі дұрыс па?"),
+      ln("B", "Yes, just had a long day, but I feel calm now.", "Иә, жай ғана ауыр күн болды, бірақ қазір өзімді тыныш сезінемін."),
+      ln("A", "Tomorrow is Saturday! Are you excited?", "Ертең сенбі ғой! Қуанып отырсың ба?"),
+      ln("B", "Yes! I really need a good rest.", "Иә! Маған жақсылап демалу өте қажет.")
+    ]},
+    grammar: { titleKk: "Салыстырмалы шырай (-er / more)", ruleKk: "Қысқа сын есімдерге «-er» қосылады (calmer, happier), ал ұзын сөздердің алдына «more» қойылады (more excited).", examples: [{ en: "Today I feel happier than yesterday.", kk: "Бүгін мен кешегіге қарағанда бақыттырақпын." }, { en: "English is easier than you think.", kk: "Ағылшын тілі сіз ойлағаннан да оңайырақ." }] },
+    speaking: { promptKk: "Бүгінгі көңіл-күйіңізді және өзіңізді қалай сезінетініңізді айтыңыз.", modelEn: "Today I feel happy and calm. Yesterday I was tired, but now I am full of energy.", modelKk: "Бүгін өзімді қуанышты әрі сабырлы сезінемін. Кеше шаршаған едім, ал қазір қуатым толы." }
+  },
+  { day: 19, level: "A2", titleKk: "Телефон және интернет", titleEn: "Phone & Technology",
+    words: [
+      w("Phone", "Телефон", "фоун", "My phone is on silent.", "Телефоным дыбыссыз режимде."),
+      w("Call", "Қоңырау шалу", "кол", "I will call you back later.", "Мен саған сәлден кейін қайта қоңырау шаламын."),
+      w("Message", "Хабарлама", "ме-сидж", "Send me a message on WhatsApp.", "Маған WhatsApp-тан хабарлама жіберші."),
+      w("Email", "Электронды пошта", "и-мэйл", "Did you receive my email?", "Менің электронды хатымды алдыңыз ба?"),
+      w("Battery", "Батарея / Қуат", "бэ-тә-ри", "My battery is almost dead.", "Телефонымның қуаты бітіп қалды."),
+      w("Charge", "Қуаттау", "чардж", "Where can I charge my phone?", "Телефонымды қайда қуаттасам болады?"),
+      w("Search", "Іздеу", "сөрч", "Let us search for it online.", "Оны интернеттен іздеп көрейік."),
+      w("Download", "Жүктеп алу", "даун-лоуд", "Download this useful app.", "Мына пайдалы қосымшаны жүктеп алыңыз.")
+    ],
+    dialogue: { titleKk: "Телефонмен сөйлесу", lines: [
+      ln("A", "Hello, Aidar speaking.", "Алло, бұл Айдар."),
+      ln("B", "Hi Aidar! Sorry, can you hear me well?", "Сәлем, Айдар! Кешір, мені жақсы естіп тұрсың ба?"),
+      ln("A", "Yes, clearly. I sent you the address by message.", "Иә, анық естимін. Мекенжайды хабарламамен жібердім."),
+      ln("B", "Got it! See you in twenty minutes.", "Алдым! Жиырма минуттан кейін кездескенше.")
+    ]},
+    grammar: { titleKk: "Көмекші етістік «Can / Can't»", ruleKk: "Бір нәрсені істей алу немесе мүмкіндікті көрсету үшін «can» (аламын) және «can't» (алмаймын) қолданылады.", examples: [{ en: "I can send you the file now.", kk: "Мен саған файлды қазір жібере аламын." }, { en: "I can't hear you, the connection is weak.", kk: "Сізді ести алмай тұрмын, байланыс әлсіз." }] },
+    speaking: { promptKk: "Телефон арқылы кейін хабарласатыныңызды және хат жіберетініңізді айтыңыз.", modelEn: "Sorry, my battery is low. I will charge my phone and send you a message soon.", modelKk: "Кешіріңіз, қуатым аз. Телефонымды қуаттап, сізге жақын арада хабарлама жіберемін." }
+  },
+  { day: 20, level: "A2", titleKk: "Киім және стиль (A2 қорытынды)", titleEn: "Clothes & Style",
+    words: [
+      w("Jacket", "Күрте", "джэ-кит", "This warm jacket looks great.", "Мына жылы күрте өте жарасып тұр."),
+      w("Shoes", "Аяқкиім", "шуз", "I need comfortable shoes for walking.", "Маған серуендеуге ыңғайлы аяқкиім керек."),
+      w("Size", "Өлшем (Размер)", "сайз", "Do you have a medium size?", "Сіздерде орташа өлшемі бар ма?"),
+      w("Color", "Түс", "ка-ләр", "What color do you prefer?", "Қандай түсті қалайсыз?"),
+      w("Try on", "Киіп көру", "трай он", "Can I try this shirt on?", "Мына жейдені киіп көруге бола ма?"),
+      w("Fit", "Жарасу / Дәл келу", "фит", "These jeans fit me perfectly.", "Мына джинсы маған дәл келіп тұр."),
+      w("Comfortable", "Ыңғайлы", "камф-тә-бл", "Cotton clothes are comfortable.", "Мақта киімдер ыңғайлы болады."),
+      w("Discount", "Жеңілдік", "дис-каунт", "There is a twenty percent discount.", "Жиырма пайыздық жеңілдік бар.")
+    ],
+    dialogue: { titleKk: "Киім дүкенінде", lines: [
+      ln("A", "Do you have this sweater in blue?", "Осы жемпірдің көк түсі бар ма?"),
+      ln("B", "Yes! What size do you wear?", "Иә! Қандай өлшем киесіз?"),
+      ln("A", "Medium, please. Where can I try it on?", "Орташа (M), өтінемін. Қайда киіп көруге болады?"),
+      ln("B", "The fitting room is on the left. Today we have a discount!", "Киіп көру бөлмесі сол жақта. Бүгін бізде жеңілдік бар!")
+    ]},
+    grammar: { titleKk: "«This / These» және «That / Those»", ruleKk: "Жақын зат: this (жекеше), these (көпше). Алыс зат: that (жекеше), those (көпше).", examples: [{ en: "This jacket is very warm.", kk: "Мына күрте өте жылы." }, { en: "These shoes are comfortable.", kk: "Мына аяқкиімдер ыңғайлы." }] },
+    speaking: { promptKk: "Киім дүкенінде өлшем мен түсті таңдап, киіп көргіңіз келетінін айтыңыз (A2 қорытынды!).", modelEn: "Excuse me, do you have these shoes in black, size 41? Can I try them on?", modelKk: "Кешіріңіз, осы аяқкиімнің қара түсі, 41-өлшемі бар ма? Киіп көруге бола ма?" }
+  },
+  { day: 21, level: "B1", titleKk: "Болашақ жоспарлар", titleEn: "Future Plans",
+    words: [
+      w("Plan", "Жоспар", "плэн", "What are your plans for next month?", "Келесі айға қандай жоспарларыңыз бар?"),
+      w("Goal", "Мақсат", "гоул", "My goal is to speak fluently.", "Менің мақсатым — еркін сөйлеу."),
+      w("Decide", "Шешім қабылдау", "ди-сайд", "I decided to learn English seriously.", "Мен ағылшынды мықтап үйренуге шешім қабылдадым."),
+      w("Hope", "Үміттену", "хоуп", "I hope to travel abroad soon.", "Жақында шетелге саяхаттаймын деп үміттенемін."),
+      w("Prepare", "Дайындалу", "при-пэ-әр", "We are preparing for the exam.", "Біз емтиханға дайындалып жатырмыз."),
+      w("Promise", "Уәде беру", "про-мис", "I promise to practice daily.", "Күн сайын жаттығуға уәде беремін."),
+      w("Next year", "Келесі жылы", "некст йир", "Next year I will start a new job.", "Келесі жылы жаңа жұмыс бастаймын."),
+      w("Soon", "Жақында", "сун", "You will see progress soon.", "Сіз жақында нәтижесін көресіз.")
+    ],
+    dialogue: { titleKk: "Алдағы демалыс жоспары", lines: [
+      ln("A", "What are you going to do this summer?", "Осы жазда не істемекшісің?"),
+      ln("B", "I am going to visit my relatives and take an English course.", "Туыстарыма барып, ағылшын курсынан өтпекшімін."),
+      ln("A", "Sounds great! I think you will improve quickly.", "Тамаша естіледі! Меніңше, тез ілгерілейсің."),
+      ln("B", "Thanks! I will do my best.", "Рақмет! Қолымнан келгеннің бәрін жасаймын.")
+    ]},
+    grammar: { titleKk: "Келер шақ: «Will» және «Be going to»", ruleKk: "Алдын ала жоспарланған іске «am/is/are going to», ал сөйлесу кезіндегі шешім мен болжамға «will» қолданамыз.", examples: [{ en: "I am going to study for 15 minutes tonight.", kk: "Бүгін кешке 15 минут оқымақшымын." }, { en: "I will help you with that task.", kk: "Мен саған сол тапсырмада көмектесемін." }] },
+    speaking: { promptKk: "Алдағы 1 айға қойған мақсатыңыз бен жоспарыңызды айтыңыз.", modelEn: "My goal is to speak better English. I am going to learn eight new words every day.", modelKk: "Менің мақсатым — ағылшынша жақсырақ сөйлеу. Күн сайын сегіз жаңа сөз үйренбекшімін." }
+  },
+  { day: 22, level: "B1", titleKk: "Өмір тәжірибесі", titleEn: "Life Experiences",
+    words: [
+      w("Experience", "Тәжірибе", "икс-пи-ри-әнс", "Working abroad was a great experience.", "Шетелде жұмыс істеу керемет тәжірибе болды."),
+      w("Already", "Әлдеқашан", "ол-ре-ди", "I have already finished the lesson.", "Мен сабақты әлдеқашан бітірдім."),
+      w("Never", "Ешқашан", "не-вәр", "I have never been to London.", "Мен ешқашан Лондонда болған емеспін."),
+      w("Recently", "Соңғы кезде", "ри-снт-ли", "Have you read anything good recently?", "Соңғы кезде жақсы кітап оқыдың ба?"),
+      w("Improve", "Жақсарту", "им-прув", "Listening every day improved my accent.", "Күн сайын тыңдау акцентімді жақсартты."),
+      w("Achieve", "Қол жеткізу", "ә-чив", "She achieved a B1 level in two months.", "Ол екі айда B1 деңгейіне жетті."),
+      w("Challenge", "Қиындық / Сын", "чэ-линдж", "Speaking was my biggest challenge.", "Сөйлеу менің ең үлкен қиындығым болды."),
+      w("So far", "Осы уақытқа дейін", "соу фар", "So far, I have learned 150 words.", "Осы уақытқа дейін 150 сөз үйрендім.")
+    ],
+    dialogue: { titleKk: "Саяхат тәжірибесі", lines: [
+      ln("A", "Have you ever traveled to another country?", "Сіз бұрын-соңды басқа елге саяхаттап көрдіңіз бе?"),
+      ln("B", "Yes, I have been to Turkey twice. What about you?", "Иә, Түркияда екі рет болдым. Ал сіз ше?"),
+      ln("A", "I have never been abroad, but I have already started planning a trip.", "Мен шетелде болмадым, бірақ сапарды жоспарлап қойдым."),
+      ln("B", "You will love it! Knowing English helps everywhere.", "Сізге міндетті түрде ұнайды! Ағылшын тілін білу барлық жерде көмектеседі.")
+    ]},
+    grammar: { titleKk: "Present Perfect: «Have / Has + V3»", ruleKk: "Өмір тәжірибесі немесе нәтиже туралы айтқанда: I/You/We/They have + V3, He/She has + V3 қолданамыз.", examples: [{ en: "I have already learned many new phrases.", kk: "Мен көптеген жаңа тіркесті үйреніп қойдым." }, { en: "Have you ever spoken English with a tourist?", kk: "Туриспен ағылшынша сөйлесіп көрдің бе?" }] },
+    speaking: { promptKk: "Өміріңіздегі бір тәжірибе және осы уақытқа дейінгі жетістігіңіз туралы айтыңыз.", modelEn: "I have never lived abroad, but so far I have completed twenty-two days of English practice.", modelKk: "Мен шетелде тұрмадым, бірақ осы уақытқа дейін ағылшын тілінің 22 күнін аяқтадым." }
+  },
+  { day: 23, level: "B1", titleKk: "Пікір айту және келісу", titleEn: "Giving Opinions",
+    words: [
+      w("Opinion", "Пікір", "о-пи-ньән", "In my opinion, daily practice works best.", "Менің пікірімше, күнделікті тәжірибе ең тиімді."),
+      w("Agree", "Келісу", "ә-гри", "I completely agree with you.", "Мен сізбен толық келісемін."),
+      w("Disagree", "Келіспеу", "дис-ә-гри", "I politely disagree on this point.", "Бұл мәселеде сыпайы түрде келіспеймін."),
+      w("Reason", "Себеп", "ри-зн", "That is the main reason I study.", "Оқуымның басты себебі — осы."),
+      w("Important", "Маңызды", "им-пор-тант", "It is important to speak aloud.", "Дауыстап сөйлеу өте маңызды."),
+      w("Useful", "Пайдалы", "юс-фул", "Flashcards are very useful.", "Карточкалар өте пайдалы."),
+      w("Actually", "Шын мәнінде", "эк-чу-ә-ли", "Actually, I prefer morning study.", "Негізі, мен таңертең оқығанды қалаймын."),
+      w("Perhaps", "Мүмкін / Бәлкім", "пәр-хэпс", "Perhaps we can try another way.", "Мүмкін, басқа тәсілді байқап көрерміз.")
+    ],
+    dialogue: { titleKk: "Оқу тәсілін талқылау", lines: [
+      ln("A", "Do you think grammar is the hardest part of English?", "Сеніңше, грамматика ағылшынның ең қиын бөлігі ме?"),
+      ln("B", "In my opinion, speaking confidently is harder than grammar.", "Менің ойымша, сенімді сөйлеу грамматикадан қиынырақ."),
+      ln("A", "I agree! That is why listening and repeating help so much.", "Келісемін! Сондықтан тыңдап, қайталау қатты көмектеседі."),
+      ln("B", "Exactly. Short daily sessions are really effective.", "Дәл солай. Қысқа күнделікті сабақтар өте нәтижелі.")
+    ]},
+    grammar: { titleKk: "Пікір білдіру тіркестері", ruleKk: "Ойыңызды табиғи жеткізу үшін: «I think...», «In my opinion...» (Менің пікірімше), «It seems to me...» қолданыңыз.", examples: [{ en: "I think learning phrases is faster.", kk: "Менің ойымша, дайын тіркес жаттау жылдамырақ." }, { en: "In my opinion, fifteen minutes a day is enough.", kk: "Менің пікірімше, күніне 15 минут жеткілікті." }] },
+    speaking: { promptKk: "Тіл үйренудегі ең тиімді әдіс туралы өз пікіріңізді дауыстап айтыңыз.", modelEn: "In my opinion, repeating dialogues aloud is very useful because it builds real speaking confidence.", modelKk: "Менің пікірімше, диалогтарды дауыстап қайталау өте пайдалы, өйткені ол сөйлеу сенімділігін береді." }
+  },
+  { day: 24, level: "B1", titleKk: "Мәселені шешу және сыпайы өтініш", titleEn: "Solving Problems",
+    words: [
+      w("Problem", "Мәселе", "проб-ләм", "We have a small problem with the order.", "Тапсырыспен шағын мәселе туындады."),
+      w("Solution", "Шешім", "со-лю-шн", "Let us find a quick solution.", "Тез шешім табайық."),
+      w("Explain", "Түсіндіру", "икс-плэйн", "Could you explain that again?", "Соны тағы да түсіндіріп бере аласыз ба?"),
+      w("Fix", "Жөндеу / Түзету", "фикс", "Can we fix this mistake today?", "Бұл қатені бүгін түзете аламыз ба?"),
+      w("Mistake", "Қате", "мис-тэйк", "Everyone makes mistakes when learning.", "Үйренген кезде бәрі де қате жібереді."),
+      w("Apologize", "Кешірім сұрау", "ә-по-ло-джайз", "I apologize for the delay.", "Кешігу үшін кешірім сұраймын."),
+      w("Polite", "Сыпайы", "по-лайт", "Always stay calm and polite.", "Әрқашан сабырлы әрі сыпайы болыңыз."),
+      w("Appreciate", "Бағалау / Алғыс айту", "ә-при-ши-эйт", "I really appreciate your help.", "Көмегіңізді шын жүректен бағалаймын.")
+    ],
+    dialogue: { titleKk: "Тапсырыстағы қатені түзету", lines: [
+      ln("A", "Excuse me, there seems to be a small mistake in my bill.", "Кешіріңіз, есепшотымда кішкене қате кеткен сияқты."),
+      ln("B", "Oh, I apologize! Let me check it right away.", "Ой, кешірім сұраймын! Дәл қазір тексеріп жіберейін."),
+      ln("A", "No problem, thank you for checking.", "Ештеңе етпейді, тексергеніңізге рақмет."),
+      ln("B", "Fixed it! I appreciate your patience.", "Түзеттім! Шыдамдылығыңызға рақмет.")
+    ]},
+    grammar: { titleKk: "«Could you possibly...? / Would you mind...?»", ruleKk: "Мәселені сыпайы шешу үшін «Could you check...» немесе «Would you mind + етістік-ing» қолданылады.", examples: [{ en: "Would you mind speaking a bit slower?", kk: "Сәл баяуырақ сөйлеуге қарсы болмас па едіңіз?" }, { en: "Could you explain how this works?", kk: "Бұның қалай жұмыс істейтінін түсіндіріп бере аласыз ба?" }] },
+    speaking: { promptKk: "Бір нәрсені түсінбеген кезде қалай сыпайы сұрау керектігін дауыстап айтыңыз.", modelEn: "Excuse me, could you explain that again slowly? I appreciate your help.", modelKk: "Кешіріңіз, соны тағы да баяу түсіндіріп бере аласыз ба? Көмегіңізге рақмет." }
+  },
+  { day: 25, level: "B1", titleKk: "Жұмыс сұхбаты", titleEn: "Job Interview Basics",
+    words: [
+      w("Interview", "Сұхбат", "ин-тәр-вью", "I have a job interview tomorrow.", "Ертең менде жұмыс сұхбаты бар."),
+      w("Skill", "Дағды / Қабілет", "скил", "Communication is a key skill.", "Қарым-қатынас — негізгі дағды."),
+      w("Strength", "Мықты тұс", "стреңс", "My strength is fast learning.", "Менің мықты тұсым — тез үйрену."),
+      w("Responsibility", "Жауапкершілік", "рис-пон-си-би-ли-ти", "I take full responsibility for my tasks.", "Мен өз тапсырмаларыма толық жауапкершілік аламын."),
+      w("Team", "Команда / Ұжым", "тим", "I enjoy working in a team.", "Маған командада жұмыс істеу ұнайды."),
+      w("Opportunity", "Мүмкіндік", "о-пәр-тью-ни-ти", "This is a great opportunity to grow.", "Бұл — дамуға тамаша мүмкіндік."),
+      w("Apply", "Өтініш беру", "ә-плай", "I applied for the designer role.", "Мен дизайнер қызметіне өтініш бердім."),
+      w("Reliable", "Сенімді", "ри-лай-ә-бл", "I am a reliable colleague.", "Мен сенімді әріптеспін.")
+    ],
+    dialogue: { titleKk: "Сұхбаттағы негізгі сұрақ", lines: [
+      ln("A", "Tell me a little about your strengths.", "Өзіңіздің мықты тұстарыңыз туралы айтып беріңізші."),
+      ln("B", "I am reliable, organized, and I enjoy working in a team.", "Мен сенімдімін, жинақымын және командада жұмыс істегенді жақсы көремін."),
+      ln("A", "Why do you want to join our company?", "Неліктен біздің компанияға келгіңіз келеді?"),
+      ln("B", "I see a great opportunity to use my skills and grow professionally.", "Өз дағдыларымды қолданып, кәсіби өсуге үлкен мүмкіндік көріп тұрмын.")
+    ]},
+    grammar: { titleKk: "«Be good at + зат есім / -ing»", ruleKk: "Қай істе мықты екеніңізді айту үшін «I am good at...» тіркесін қолданыңыз (етістік келсе -ing қосылады).", examples: [{ en: "I am good at solving problems.", kk: "Мен мәселелерді шешуге шебермін." }, { en: "She is good at teamwork.", kk: "Ол командалық жұмыста жақсы." }] },
+    speaking: { promptKk: "Жұмыс сұхбатында өзіңіздің 2 мықты қасиетіңізді таныстырып көріңіз.", modelEn: "I am good at working in a team and learning quickly. I am reliable and always meet deadlines.", modelKk: "Мен командада жұмыс істеуде және тез үйренуде жақсымын. Сенімдімін және мерзімді әрқашан сақтаймын." }
+  },
+  { day: 26, level: "B1", titleKk: "Кино, кітап және әсерлер", titleEn: "Movies, Books & Reviews",
+    words: [
+      w("Story", "Оқиға / Хикая", "сто-ри", "The story was very touching.", "Оқиға өте әсерлі болды."),
+      w("Character", "Кейіпкер", "кэ-рәк-тәр", "The main character is brave.", "Басты кейіпкер батыл."),
+      w("Interesting", "Қызықты", "ин-трәс-тиң", "This documentary is interesting.", "Мына деректі фильм қызықты."),
+      w("Boring", "Іш пыстыратын", "бо-риң", "The first chapter was a bit boring.", "Бірінші тарау сәл іш пыстырарлық болды."),
+      w("Ending", "Соңы / Аяқталуы", "эн-диң", "I did not expect that ending!", "Мен мұндай соңын күткен жоқпын!"),
+      w("Scene", "Көрініс / Сахна", "син", "My favorite scene is at the end.", "Менің сүйікті көрінісім — соңында."),
+      w("Review", "Пікір / Шолу", "ри-вью", "The film got great reviews.", "Фильм жақсы пікірлер алды."),
+      w("Worth watching", "Көруге тұрарлық", "уөрс уо-чиң", "It is definitely worth watching.", "Оны міндетті түрде көруге тұрарлық.")
+    ],
+    dialogue: { titleKk: "Фильмнен алған әсер", lines: [
+      ln("A", "Have you seen any good movies lately?", "Жақында қандай да бір жақсы фильм көрдің бе?"),
+      ln("B", "Yes! I watched a great drama last night. The story is amazing.", "Иә! Кеше түнде керемет драма көрдім. Оқиғасы ғажап екен."),
+      ln("A", "Is it boring at the beginning?", "Басында іш пыстырарлық емес пе?"),
+      ln("B", "Not at all! The characters are strong and it is worth watching.", "Мүлде олай емес! Кейіпкерлері мықты, көруге тұрарлық.")
+    ]},
+    grammar: { titleKk: "«-ed» vs «-ing» сын есімдер (Bored vs Boring)", ruleKk: "Адамның сезімі — «-ed» (I am interested — маған қызық), ал зат тудыратын әсер — «-ing» (The film is interesting).", examples: [{ en: "I was amazed by the ending.", kk: "Соңына мен таңғалдым." }, { en: "The ending was amazing.", kk: "Фильмнің соңы таңғаларлық болды." }] },
+    speaking: { promptKk: "Жақында көрген фильміңіз немесе оқыған кітабыңыз туралы 2 сөйлем айтыңыз.", modelEn: "Recently I read an interesting book. The main character was inspiring, and it is worth reading.", modelKk: "Жақында мен қызықты кітап оқыдым. Басты кейіпкері шабыттандыратын, оқуға тұрарлық." }
+  },
+  { day: 27, level: "B1", titleKk: "Шартты сөйлемдер", titleEn: "First Conditional",
+    words: [
+      w("If", "Егер", "иф", "If you practice, you will speak well.", "Егер жаттықсаң, жақсы сөйлейсің."),
+      w("Depend", "Байланысты болу", "ди-пенд", "It depends on the weather.", "Ол ауа райына байланысты."),
+      w("Choice", "Таңдау", "чойс", "Making a daily habit is a smart choice.", "Күнделікті әдет қалыптастыру — дұрыс таңдау."),
+      w("Result", "Нәтиже", "ри-залт", "You will see the result in a month.", "Нәтижесін бір айда көресіз."),
+      w("Possible", "Мүмкін", "по-си-бл", "Everything is possible with patience.", "Шыдамдылықпен бәрі де мүмкін."),
+      w("Necessary", "Қажетті", "не-сә-сә-ри", "Sleep is necessary for memory.", "Есте сақтау үшін ұйқы қажет."),
+      w("Save", "Үнемдеу / Сақтау", "сэйв", "If we walk, we will save money.", "Егер жаяу жүрсек, ақша үнемдейміз."),
+      w("Unless", "Егер ...-маса", "ан-лес", "You will not improve unless you speak.", "Сөйлемесеңіз, ілгерілеу болмайды.")
+    ],
+    dialogue: { titleKk: "Шарт пен жоспар", lines: [
+      ln("A", "Will you join our speaking club tonight?", "Бүгін кешке сөйлеу клубымызға қосыласың ба?"),
+      ln("B", "If I finish work before seven, I will definitely come.", "Егер жұмысты жетіге дейін бітірсем, міндетті түрде келемін."),
+      ln("A", "Awesome! If you come, we can practice roleplays.", "Керемет! Келсең, рөлдік диалогтарды жаттықтырамыз."),
+      ln("B", "Deal! I will message you around six.", "Келістік! Сағат алтыларда жазамын.")
+    ]},
+    grammar: { titleKk: "First Conditional: If + Present Simple, ... will ...", ruleKk: "Болашақта болуы мүмкін шартта «If» бөлігінде will ҚОЙЫЛМАЙДЫ! Ол тек екінші бөлікте тұрады.", examples: [{ en: "If I study 15 minutes every day, I will reach B1.", kk: "Егер күн сайын 15 минут оқысам, B1 деңгейіне жетемін." }, { en: "If it rains tomorrow, we will stay at home.", kk: "Ертең жаңбыр жауса, үйде қаламыз." }] },
+    speaking: { promptKk: "«Егер ... істесем, ... болады» үлгісімен өз өміріңізден бір сөйлем айтыңыз.", modelEn: "If I practice English every day for thirty days, I will feel much more confident.", modelKk: "Егер 30 күн бойы күн сайын ағылшынша жаттықсам, өзімді әлдеқайда сенімді сезінемін." }
+  },
+  { day: 28, level: "B1", titleKk: "Саяхат оқиғалары", titleEn: "Travel Stories",
+    words: [
+      w("Adventure", "Қызықты оқиға", "әд-вен-чәр", "Our mountain trip was a real adventure.", "Тауға сапарымыз нағыз қызықты оқиға болды."),
+      w("Culture", "Мәдениет", "кал-чәр", "I love learning about local culture.", "Маған жергілікті мәдениетті тану ұнайды."),
+      w("Local", "Жергілікті", "лоу-кл", "We asked a local person for help.", "Біз жергілікті тұрғыннан көмек сұрадық."),
+      w("Sightseeing", "Көрікті жерлерді аралау", "сайт-си-иң", "We spent the day sightseeing.", "Күнімізді көрікті жерлерді аралаумен өткіздік."),
+      w("Suddenly", "Кенеттен", "са-дн-ли", "Suddenly, it started to snow.", "Кенеттен қар жауа бастады."),
+      w("Surprise", "Тосынсый / Таңданыс", "сәр-прайз", "To our surprise, the museum was free.", "Таңғаларлығы, мұражай тегін екен."),
+      w("Map", "Карта", "мэп", "We checked the map on our phone.", "Телефонымыздағы картаны қарадық."),
+      w("Unforgettable", "Ұмытылмас", "ан-фор-ге-тә-бл", "It was an unforgettable trip.", "Бұл ұмытылмас саяхат болды.")
+    ],
+    dialogue: { titleKk: "Жолдағы оқиға", lines: [
+      ln("A", "Did anything interesting happen during your trip?", "Сапар кезінде қызықты оқиға болды ма?"),
+      ln("B", "Yes! We were walking in the old town when we found a hidden cafe.", "Иә! Ескі қалада серуендеп жүргенде, бір жасырын дәмхана таптық."),
+      ln("A", "Was the food good?", "Тамағы дәмді болды ма?"),
+      ln("B", "Amazing! The local owner gave us free tea too.", "Керемет! Жергілікті иесі бізге тегін шай да берді.")
+    ]},
+    grammar: { titleKk: "Past Continuous vs Past Simple", ruleKk: "Бір іс жалғасып жатқанда (was/were + -ing) екінші іс кенеттен орын алса (Past Simple): «I was walking when I met a friend».", examples: [{ en: "We were looking at the map when a local helped us.", kk: "Біз картаға қарап тұрғанда, жергілікті адам көмектесті." }, { en: "It was raining when the train arrived.", kk: "Пойыз келген кезде жаңбыр жауып тұрған еді." }] },
+    speaking: { promptKk: "Өткен саяхат немесе серуен кезінде болған шағын оқиғаны айтып беріңіз.", modelEn: "Last month I was walking in the city when suddenly I met an old friend. It was a great surprise!", modelKk: "Өткен айда қалада серуендеп жүргенде кенеттен ескі досымды кездестірдім. Керемет тосынсый болды!" }
+  },
+  { day: 29, level: "B1", titleKk: "Мақсаттар мен пайдалы әдеттер", titleEn: "Goals & Habits",
+    words: [
+      w("Habit", "Әдет", "хэ-бит", "Reading before sleep is a great habit.", "Ұйықтар алдында оқу — тамаша әдет."),
+      w("Focus", "Зейін қою", "фоу-кәс", "Focus on progress, not perfection.", "Мінсіздікке емес, ілгерілеуге зейін қойыңыз."),
+      w("Progress", "Ілгерілеу / Прогресс", "прог-рес", "Small steps create big progress.", "Кішкентай қадамдар үлкен нәтиже жасайды."),
+      w("Patience", "Шыдамдылық", "пэй-шнс", "Learning a language takes patience.", "Тіл үйрену шыдамдылықты қажет етеді."),
+      w("Regular", "Тұрақты", "ре-гю-ләр", "Regular practice beats long cramming.", "Тұрақты тәжірибе бір реттік көп жаттаудан артық."),
+      w("Confident", "Өзіне сенімді", "кон-фи-дәнт", "I feel more confident when speaking.", "Сөйлегенде өзімді сенімдірек сезінемін."),
+      w("Motivated", "Ынталанған", "моу-ти-вэй-тид", "Seeing my streak keeps me motivated.", "Үзіліссіз күндерімді көру мені ынталандырады."),
+      w("Consistency", "Жүйелілік / Тұрақтылық", "кән-сис-тән-си", "Consistency is the secret to success.", "Жүйелілік — жетістіктің сыры.")
+    ],
+    dialogue: { titleKk: "Әдетті қалай сақтаймыз?", lines: [
+      ln("A", "How do you stay so consistent with English?", "Ағылшын тілін оқуда осыншама тұрақтылықты қалай сақтайсың?"),
+      ln("B", "I linked it to my morning tea! Only 15 minutes.", "Мен оны таңғы шайыммен байланыстырып қойдым! Бар болғаны 15 минут."),
+      ln("A", "Smart! Do you feel more confident now?", "Ақылды тәсіл! Қазір өзіңді сенімдірек сезінесің бе?"),
+      ln("B", "Yes, definitely. Small daily habits really work.", "Иә, сөзсіз. Күнделікті шағын әдеттер шын жұмыс істейді.")
+    ]},
+    grammar: { titleKk: "Модальді мағына: «Have to» vs «Must»", ruleKk: "Ішкі шешім: «I must practice» (Өзім үшін міндет). Сыртқы кесте/талап: «I have to wake up at 7» (Тұруым керек).", examples: [{ en: "You don't have to memorize huge lists.", kk: "Үлкен тізімдерді жаттауға міндетті емессің." }, { en: "I must keep my daily 15-minute habit.", kk: "Күнделікті 15 минуттық әдетімді сақтауым керек." }] },
+    speaking: { promptKk: "Өзіңіздің пайдалы әдетіңіз және тіл үйренудегі мотивацияңыз жайлы айтыңыз.", modelEn: "My best habit is practicing fifteen minutes every day. Consistency makes me feel more confident.", modelKk: "Менің ең жақсы әдетім — күн сайын он бес минут жаттығу. Жүйелілік маған сенімділік береді." }
+  },
+  { day: 30, level: "B1", titleKk: "Еркін әңгіме және қорытынды (B1)", titleEn: "Fluent Conversation",
+    words: [
+      w("Fluent", "Еркін (тілде сөйлеу)", "флу-әнт", "Step by step, you become fluent.", "Қадам-қадаммен еркін сөйлей бастайсыз."),
+      w("Conversation", "Әңгіме / Сұхбат", "кон-вәр-сэй-шн", "We had a great conversation in English.", "Біз ағылшынша керемет әңгімелестік."),
+      w("Understand", "Түсіну", "ан-дәр-стэнд", "Now I understand simple podcasts.", "Қазір мен қарапайым подкасттарды түсінемін."),
+      w("Express", "Ойын жеткізу", "икс-прес", "I can express my thoughts clearly.", "Мен өз ойымды анық жеткізе аламын."),
+      w("Continue", "Жалғастыру", "кән-ти-нью", "I will continue learning every day.", "Мен күн сайын үйренуді жалғастырамын."),
+      w("Success", "Жетістік", "сәк-сес", "Finishing thirty days is real success!", "Отыз күнді аяқтау — нағыз жетістік!"),
+      w("Journey", "Жол / Сапар", "джөр-ни", "This is just the start of my journey.", "Бұл менің жолымның бастамасы ғана."),
+      w("Proudly", "Мақтанышпен", "прауд-ли", "I can proudly say I speak English!", "Мен ағылшынша сөйлеймін деп мақтанышпен айта аламын!")
+    ],
+    dialogue: { titleKk: "30 күндік меже!", lines: [
+      ln("A", "Congratulations! You finished the thirty-day challenge!", "Құттықтаймын! Сен отыз күндік марафонды аяқтадың!"),
+      ln("B", "Thank you! Now I understand dialogues and express my ideas.", "Рақмет! Қазір диалогтарды түсініп, өз ойымды жеткізе аламын."),
+      ln("A", "What will you do next?", "Әрі қарай не істейсің?"),
+      ln("B", "I will continue watching videos and reviewing my flashcards.", "Бейнелер көріп, карточкаларымды қайталауды жалғастырамын.")
+    ]},
+    grammar: { titleKk: "Қорытынды: 3 негізгі шақты біріктіру", ruleKk: "Еркін сөйлеу үшін үш шақты байланыстырып айтыңыз: бұрын не істедіңіз (Past), қазір не істейсіз (Present), алда не жоспарлайсыз (Future).", examples: [{ en: "A month ago I started, today I speak, and next month I will learn more.", kk: "Бір ай бұрын бастадым, бүгін сөйлеймін, келесі айда одан әрі үйренемін." }, { en: "I am proud of what I have achieved.", kk: "Қол жеткізген нәтижеммен мақтанамын." }] },
+    speaking: { promptKk: "30 күндік жетістігіңіз туралы дауыстап қорытынды сөз айтыңыз!", modelEn: "Thirty days ago I started learning fifteen minutes a day. Now I understand more, speak with confidence, and will continue my English journey!", modelKk: "Отыз күн бұрын күніне 15 минуттан үйренуді бастадым. Қазір көбірек түсінемін, сенімді сөйлеймін және ағылшын тіліндегі жолымды жалғастырамын!" }
+  }
+];
+
+// 2. LEVEL TEST (10 questions)
+const LEVEL_TEST = [
+  { q: "1. Сөйлемді толықтырыңыз: «Hello! I ___ from Kazakhstan.»", options: ["am", "is", "are", "be"], answer: 0, explainEn: "Hello! I am from Kazakhstan.", explainKk: "«I» есімдігімен әрқашан «am» қолданылады: Сәлем! Мен Қазақстаннанмын." },
+  { q: "2. «Танысқаныма қуаныштымын» тіркесінің дұрыс ағылшыншасы қайсы?", options: ["See you tomorrow", "Nice to meet you", "How much is this", "You are welcome"], answer: 1, explainEn: "Nice to meet you!", explainKk: "Nice to meet you — Танысқаныма қуаныштымын." },
+  { q: "3. Сөйлемді толықтырыңыз: «She ___ in Almaty.»", options: ["live", "living", "lives", "to live"], answer: 2, explainEn: "She lives in Almaty.", explainKk: "Present Simple шағында He/She/It-тен кейін етістікке «-s» жалғанады: Ол Алматыда тұрады." },
+  { q: "4. «There ___ two shops near my house.» бос орынға қай сөз керек?", options: ["is", "am", "are", "be"], answer: 2, explainEn: "There are two shops near my house.", explainKk: "Көпше түрде (two shops — екі дүкен) «There are» қолданылады: Үйімнің жанында екі дүкен бар." },
+  { q: "5. Сұрақты дұрыс құраңыз: «___ you watch the movie yesterday?»", options: ["Do", "Are", "Did", "Have"], answer: 2, explainEn: "Did you watch the movie yesterday?", explainKk: "«Yesterday» (кеше) өткен шақ болғандықтан, сұрақ «Did» арқылы жасалады: Сен кеше фильмді көрдің бе?" },
+  { q: "6. Дәмханада сыпайы тапсырыс беру үлгісін таңдаңыз:", options: ["Give coffee now", "I would like a black coffee, please", "I am coffee drinking", "Want coffee me"], answer: 1, explainEn: "I would like a black coffee, please.", explainKk: "«I would like...» — сыпайы тапсырыс беру: Маған қара кофе беріңізші, өтінемін." },
+  { q: "7. Салыстыру: «Speaking is ___ than reading for me.»", options: ["hard", "harder", "hardest", "more hard"], answer: 1, explainEn: "Speaking is harder than reading for me.", explainKk: "Қысқа сын есімді салыстыруда «-er» + «than» қолданылады: Мен үшін сөйлеу оқуға қарағанда қиынырақ." },
+  { q: "8. Болашақ жоспар: «If I study every day, I ___ speak better.»", options: ["will", "am", "did", "was"], answer: 0, explainEn: "If I study every day, I will speak better.", explainKk: "Шартты сөйлемнің нәтиже бөлігінде «will» тұрады: Егер күн сайын оқысам, жақсырақ сөйлеймін." },
+  { q: "9. Тәжірибе: «I have ___ finished today's lesson.»", options: ["yet", "already", "yesterday", "tomorrow"], answer: 1, explainEn: "I have already finished today's lesson.", explainKk: "Present Perfect болымды сөйлемінде «already» (қазірдің өзінде) қолданылады: Мен бүгінгі сабақты бітіріп қойдым." },
+  { q: "10. Сезім мен әсер: «The book was so ___, I read it in two days!»", options: ["interested", "interest", "interesting", "interests"], answer: 2, explainEn: "The book was so interesting, I read it in two days!", explainKk: "Заттың қасиетін сипаттауда «-ing» қолданылады: Кітап сондай қызықты болды, мен оны екі күнде оқып шықтым!" }
+];
+
+// 3. EVERYDAY DIALOGUES
+const DIALOGUES_DATA = [
+  { id: "airport", icon: "✈️", titleKk: "Әуежайда", subtitleKk: "Тіркелу, төлқұжат және отырғызу талоны (At the Airport)", lines: [
+    { sp: "Қызметкер", side: "A", en: "Good morning! May I see your passport and ticket?", kk: "Қайырлы таң! Төлқұжатыңыз бен билетіңізді көруге бола ма?" },
+    { sp: "Саяхатшы", side: "B", en: "Good morning! Here they are.", kk: "Қайырлы таң! Мінекей." },
+    { sp: "Қызметкер", side: "A", en: "Do you have any luggage to check in?", kk: "Өткізетін жүгіңіз бар ма?" },
+    { sp: "Саяхатшы", side: "B", en: "Yes, just one suitcase. Can I get a window seat, please?", kk: "Иә, тек бір чемодан. Терезе жанынан орын алуға бола ма?" },
+    { sp: "Қызметкер", side: "A", en: "Sure! Seat 14A. Here is your boarding pass. Gate 5.", kk: "Әрине! 14A орны. Міне, отырғызу талоныңыз. 5-шығу есігі." },
+    { sp: "Саяхатшы", side: "B", en: "Thank you! What time does boarding start?", kk: "Рақмет! Отырғызу сағат нешеде басталады?" },
+    { sp: "Қызметкер", side: "A", en: "At ten thirty. Have a safe flight!", kk: "Сағат 10:30-да. Сәтті сапар тілеймін!" }
+  ]},
+  { id: "cafe", icon: "☕", titleKk: "Дәмханада", subtitleKk: "Тапсырыс беру және төлеу (At a Cafe)", lines: [
+    { sp: "Бариста", side: "A", en: "Hi there! What can I get for you today?", kk: "Сәлеметсіз бе! Бүгін не қалайсыз?" },
+    { sp: "Қонақ", side: "B", en: "Hello! I would like a medium latte and a croissant, please.", kk: "Сәлем! Маған орташа латте және круассан беріңізші." },
+    { sp: "Бариста", side: "A", en: "Is that for here or to go?", kk: "Осында ішесіз бе, әлде өзіңізбен аласыз ба?" },
+    { sp: "Қонақ", side: "B", en: "For here, please. Also, do you have almond milk?", kk: "Осында, өтінемін. Сізде бадам сүті бар ма?" },
+    { sp: "Бариста", side: "A", en: "Yes, we do! That will be seven dollars.", kk: "Иә, бар! Барлығы жеті доллар болады." },
+    { sp: "Қонақ", side: "B", en: "Can I pay by card? Thank you!", kk: "Картамен төлеуге бола ма? Рақмет!" }
+  ]},
+  { id: "shop", icon: "🛍️", titleKk: "Дүкенде", subtitleKk: "Өлшем сұрау, киіп көру және баға (At a Shop)", lines: [
+    { sp: "Сатушы", side: "A", en: "Hello! Can I help you find anything?", kk: "Сәлеметсіз бе! Бірдеңе табуға көмектесейін бе?" },
+    { sp: "Сатып алушы", side: "B", en: "Yes, please. I am looking for a warm coat.", kk: "Иә, өтінемін. Жылы пальто іздеп жүр едім." },
+    { sp: "Сатушы", side: "A", en: "What size do you need, and what color?", kk: "Қандай өлшем және қандай түс керек?" },
+    { sp: "Сатып алушы", side: "B", en: "Size M, in dark blue or black. How much is this one?", kk: "M өлшемі, қою көк немесе қара түсті. Мынау қанша тұрады?" },
+    { sp: "Сатушы", side: "A", en: "It is eighty dollars, and there is a ten percent discount today.", kk: "Сексен доллар, ал бүгін он пайыз жеңілдік бар." },
+    { sp: "Сатып алушы", side: "B", en: "Great! Can I try it on first?", kk: "Тамаша! Алдымен киіп көруге бола ма?" }
+  ]},
+  { id: "intro", icon: "👋", titleKk: "Танысу", subtitleKk: "Алғашқы кездесу және әңгіме бастау (Introducing Yourself)", lines: [
+    { sp: "Арман", side: "A", en: "Hi! Are you new in this group? My name is Arman.", kk: "Сәлем! Сіз бұл топта жаңадансыз ба? Менің атым — Арман." },
+    { sp: "Дана", side: "B", en: "Hello, Arman! Yes, I am Dana. Nice to meet you!", kk: "Сәлем, Арман! Иә, мен Данамын. Танысқаныма қуаныштымын!" },
+    { sp: "Арман", side: "A", en: "Where are you from, Dana, and what do you do?", kk: "Дана, қайдансың және немен айналысасың?" },
+    { sp: "Дана", side: "B", en: "I am from Astana. I work as a graphic designer.", kk: "Мен Астанаданмын. Графикалық дизайнер болып жұмыс істеймін." },
+    { sp: "Арман", side: "A", en: "That is cool! How long have you been learning English?", kk: "Күшті екен! Ағылшын тілін үйреніп жүргеніңе қанша болды?" },
+    { sp: "Дана", side: "B", en: "Only two weeks, fifteen minutes every morning!", kk: "Небәрі екі апта, күн сайын таңертең он бес минуттан!" }
+  ]},
+  { id: "hotel", icon: "🏨", titleKk: "Қонақүйде", subtitleKk: "Бронь тексеру және бөлме сұрақтары (At a Hotel)", lines: [
+    { sp: "Әкімші", side: "A", en: "Good evening! Welcome to Horizon Hotel.", kk: "Қайырлы кеш! Horizon қонақүйіне қош келдіңіз." },
+    { sp: "Қонақ", side: "B", en: "Good evening. I booked a single room for three nights.", kk: "Қайырлы кеш. Мен үш түнге бір кісілік бөлме брондаған едім." },
+    { sp: "Әкімші", side: "A", en: "May I have your name and passport, please?", kk: "Аты-жөніңізді және төлқұжатыңызды бересіз бе?" },
+    { sp: "Қонақ", side: "B", en: "Sure. Is breakfast included in the price?", kk: "Әрине. Таңғы ас бағасына кіре ме?" },
+    { sp: "Әкімші", side: "A", en: "Yes, from seven to ten a.m. Here is your keycard, room 408.", kk: "Иә, таңғы 7-ден 10-ға дейін. Міне, кілт-картаңыз, 408-бөлме." },
+    { sp: "Қонақ", side: "B", en: "Thank you! Could you tell me where the elevator is?", kk: "Рақмет! Лифт қайда екенін айтасыз ба?" }
+  ]}
+];
+
+// 4. SPEAKING PHRASES & 5. TIPS BLOG
+const SPEAKING_PHRASES = [
+  { id: "sp1", level: "A1", cat: "Танысу", en: "Hello! My name is Arman, and I am from Kazakhstan.", kk: "Сәлем! Менің атым Арман, мен Қазақстаннанмын." },
+  { id: "sp2", level: "A1", cat: "Танысу", en: "Nice to meet you! How is your day going?", kk: "Танысқаныма қуаныштымын! Күніңіз қалай өтуде?" },
+  { id: "sp3", level: "A1", cat: "Күнделікті", en: "Could you speak a little slower, please?", kk: "Сәл баяуырақ сөйлей аласыз ба, өтінемін?" },
+  { id: "sp4", level: "A1", cat: "Дәмхана", en: "I would like a cup of hot tea and fresh bread.", kk: "Бір кесе ыстық шай мен жаңа нан алғым келеді." },
+  { id: "sp5", level: "A1", cat: "Қала", en: "Excuse me, where is the nearest bus stop?", kk: "Кешіріңіз, ең жақын аялдама қайда?" },
+  { id: "sp6", level: "A1", cat: "Дүкен", en: "How much is this? Can I pay by card?", kk: "Бұл қанша тұрады? Картамен төлеуге бола ма?" },
+  { id: "sp7", level: "A1", cat: "Үй", en: "I wake up early and study English for fifteen minutes.", kk: "Мен ерте оянамын да, он бес минут ағылшын оқимын." },
+  { id: "sp8", level: "A1", cat: "Бос уақыт", en: "In my free time, I enjoy walking in the park.", kk: "Бос уақытымда саябақта серуендегенді ұнатамын." },
+  { id: "sp9", level: "A2", cat: "Әуежай", en: "Here is my passport. Can I have a window seat?", kk: "Міне, төлқұжатым. Терезе жанынан орын алуға бола ма?" },
+  { id: "sp10", level: "A2", cat: "Қонақүй", en: "I have a reservation for two nights. Is breakfast included?", kk: "Менде екі түнге бронь бар. Таңғы ас бағасына кіре ме?" },
+  { id: "sp11", level: "A2", cat: "Мейрамхана", en: "What dish do you recommend? Everything looks delicious.", kk: "Қандай тағамды ұсынасыз? Бәрі өте дәмді көрінеді." },
+  { id: "sp12", level: "A2", cat: "Бағыт", en: "Go straight ahead and turn left at the traffic light.", kk: "Тура жүріңіз де, бағдаршамнан солға бұрылыңыз." },
+  { id: "sp13", level: "A2", cat: "Денсаулық", en: "I have a headache. What medicine should I take?", kk: "Басым ауырып тұр. Қандай дәрі ішуім керек?" },
+  { id: "sp14", level: "A2", cat: "Өткен шақ", en: "Last weekend I visited my family and had a great rest.", kk: "Өткен демалыста отбасыма барып, жақсы демалдым." },
+  { id: "sp15", level: "A2", cat: "Телефон", en: "Sorry, I am busy right now. I will call you back later.", kk: "Кешіріңіз, қазір қолым бос емес. Кейінірек қайта қоңырау шаламын." },
+  { id: "sp16", level: "A2", cat: "Киім", en: "Do you have this jacket in medium size? Can I try it on?", kk: "Осы күртенің орташа өлшемі бар ма? Киіп көруге бола ма?" },
+  { id: "sp17", level: "B1", cat: "Жоспар", en: "My goal is to speak English confidently within thirty days.", kk: "Менің мақсатым — отыз күн ішінде ағылшынша сенімді сөйлеу." },
+  { id: "sp18", level: "B1", cat: "Тәжірибе", en: "I have never lived abroad, but I practice speaking every day.", kk: "Мен ешқашан шетелде тұрмадым, бірақ күн сайын сөйлеп жаттығамын." },
+  { id: "sp19", level: "B1", cat: "Пікір", en: "In my opinion, learning full phrases is much faster than memorizing words.", kk: "Менің пікірімше, дайын тіркес жаттау жеке сөз жаттаудан әлдеқайда жылдам." },
+  { id: "sp20", level: "B1", cat: "Мәселе", en: "Could you explain that one more time? I want to be sure I understand.", kk: "Соны тағы бір рет түсіндіріп бере аласыз ба? Дұрыс түсінгеніме сенімді болғым келеді." },
+  { id: "sp21", level: "B1", cat: "Сұхбат", en: "I am reliable, adaptable, and I enjoy solving problems in a team.", kk: "Мен сенімдімін, тез бейімделемін және командада мәселелерді шешуді ұнатамын." },
+  { id: "sp22", level: "B1", cat: "Шарт", en: "If we practice fifteen minutes daily, we will see real progress soon.", kk: "Егер күн сайын он бес минут жаттықсақ, жақында нақты нәтиже көреміз." },
+  { id: "sp23", level: "B1", cat: "Оқиға", en: "We were walking in the city center when suddenly we met an old friend.", kk: "Біз қала орталығында серуендеп жүргенде, кенеттен ескі досымызды кездестірдік." },
+  { id: "sp24", level: "B1", cat: "Қорытынды", en: "Everyone makes mistakes at first, so do not be afraid to speak aloud.", kk: "Басында бәрі де қате жібереді, сондықтан дауыстап сөйлеуден қорықпаңыз." }
+];
+
+const TIPS_DATA = [
+  { num: 1, titleKk: "Shadowing әдісі — көлеңкелеп қайталау", bodyKk: "Аудионы қосқанда үнсіз тыңдап отырмаңыз. Диктор сөйлегеннен кейін 0.5–1 секунд өткен соң, дәл соның интонациясымен, ырғағымен дауыстап ілесіп отырыңыз. Бұл тіл бұлшықеттерін жаттықтырады және акцентті тез тазартады.", exEn: "Listen and echo immediately: «Excuse me, where is the exit?»", exKk: "Тыңдап, бірден қайталаңыз: «Кешіріңіз, шығу есігі қайда?»" },
+  { num: 2, titleKk: "Жеке сөз емес, дайын тіркес жаттаңыз", bodyKk: "Бір ғана «order» (тапсырыс) сөзін білу сөйлем құрауға жеткіліксіз. Оның орнына бүтін блокты жаттаңыз — сонда миыңыз сөйлеу кезінде грамматика іздеп кідірмейді.", exEn: "Learn the whole chunk: «Are you ready to order?»", exKk: "Бүтін тіркесті жаттаңыз: «Тапсырыс беруге дайынсыз ба?»" },
+  { num: 3, titleKk: "Күніне 15 минут — үзіліссіз жүйе", bodyKk: "Демалыс күні 2 сағат отырып, кейін 5 күн тастап кеткеннен гөрі, күн сайын таңғы шаймен бірге 15 минут оқу 4 есе тиімді. Ми ақпаратты жиі қайталанған сайын «маңызды» деп сақтайды.", exEn: "«Fifteen minutes every day builds a strong habit.»", exKk: "«Күн сайын он бес минут мықты әдет қалыптастырады.»" },
+  { num: 4, titleKk: "Баяу подкасттар мен бейнелерді тыңдаңыз", bodyKk: "Өте жылдам фильмдерден бастамаңыз — ми шаршап кетеді. Бастапқыда A1–A2 деңгейіндегі баяу ағылшын подкасттарды (немесе 0.8x жылдамдықпен) күнде фон ретінде тыңдаңыз.", exEn: "«Slow and clear listening trains your ear naturally.»", exKk: "«Баяу әрі анық тыңдау құлағыңызды табиғи түрде үйретеді.»" },
+  { num: 5, titleKk: "Ағылшынша ойлануға дағдыланыңыз", bodyKk: "Күндіз айналаңыздағы заттарды және өз әрекетіңізді іштей ағылшынша атап жүріңіз. Мысалы, шай құйып жатып іштей қысқа сөйлем құраңыз — бұл аудармасыз сөйлеуге үйретеді.", exEn: "«I am drinking hot tea. Now I am going to work.»", exKk: "«Мен ыстық шай ішіп отырмын. Енді жұмысқа бара жатырмын.»" },
+  { num: 6, titleKk: "Өз дауысыңызды жазып, тыңдап көріңіз", bodyKk: "Диктофонға 30 секунд сөйлеп, қайта тыңдаңыз. Алғашында біртүрлі көрінгенімен, 1 апта ішінде қай дыбысты анық айтпай жүргеніңізді өзіңіз бірден байқайсыз.", exEn: "«Hello, today I learned eight new words and one dialogue.»", exKk: "«Сәлем, бүгін мен сегіз жаңа сөз және бір диалог үйрендім.»" },
+  { num: 7, titleKk: "Алдымен ең жиі қолданылатын 1000 сөзді меңгеріңіз", bodyKk: "Күнделікті ауызекі сөйлесудің 80%-дан астамы ең қарапайым 1000 сөзден тұрады. Сирек кездесетін сөздерді қалдырып, ең қажетті етістіктер мен сұраулы сөздерге басымдық беріңіз.", exEn: "«I need, I want, Can I, Where is, Thank you.»", exKk: "«Маған керек, Мен қалаймын, Бола ма, Қайда орналасқан, Рақмет.»" },
+  { num: 8, titleKk: "Ұйқы алдында 5 минут қайталаңыз", bodyKk: "Зерттеулер көрсеткендей, ұйықтар алдында қайталанған сөздерді ми түнгі демалыс кезінде ұзақ мерзімді жадыға бекітеді. Бүгінгі карточкаларды жатар алдында бір рет шолып шығыңыз.", exEn: "«Reviewing flashcards before sleep improves memory.»", exKk: "«Ұйқы алдында карточка қайталау есте сақтауды жақсартады.»" }
+];
+
+// 6. STATE, LOCALSTORAGE & HELPERS
+const STORAGE_KEY = "til15_progress_v1";
+const SRS_INTERVALS = [1, 3, 7, 14];
+const escHtml = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const listenBtn = (text, label = "🔊 Тыңдау", compact = false) =>
+  `<button class="btn-listen ${compact ? "compact" : ""}" data-say="${escHtml(text)}" onclick="event.stopPropagation(); speakText(this.dataset.say, this)">${label}</button>`;
+const saidAloudField = (done, handler) => `
+  <label class="said-aloud-field ${done ? "checked" : ""}">
+    <span style="display:flex;align-items:center;gap:10px;"><input type="checkbox" class="said-aloud-checkbox" ${done ? "checked" : ""} onchange="${handler}" /><span>Дауыстап айттым</span></span>
+    <span>${done ? "✓ Орындалды" : "Белгілеу"}</span>
+  </label>`;
+
+function todayKey(offset = 0) {
+  const d = new Date(); d.setDate(d.getDate() + offset);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function defaultState() {
+  return { completedDays: [], learnedWords: [], srs: {}, speakingDone: [], daySpeakingDone: [], testResult: null, recommendedDay: 1, selectedDay: 1, activityLog: {}, dailyTimer: { date: todayKey(), seconds: 0 } };
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const p = JSON.parse(raw), b = defaultState();
+    return {
+      ...b, ...p,
+      completedDays: Array.isArray(p.completedDays) ? p.completedDays : [],
+      learnedWords: Array.isArray(p.learnedWords) ? p.learnedWords : [],
+      speakingDone: Array.isArray(p.speakingDone) ? p.speakingDone : [],
+      daySpeakingDone: Array.isArray(p.daySpeakingDone) ? p.daySpeakingDone : [],
+      srs: p.srs && typeof p.srs === "object" ? p.srs : {},
+      activityLog: p.activityLog && typeof p.activityLog === "object" ? p.activityLog : {},
+      dailyTimer: p.dailyTimer && p.dailyTimer.date === todayKey() ? p.dailyTimer : { date: todayKey(), seconds: 0 }
+    };
+  } catch (e) { return defaultState(); }
+}
+
+let state = loadState();
+const ALL_WORDS = [];
+DAYS_DATA.forEach(d => d.words.forEach((word, i) => {
+  if (!word.id) word.id = `d${d.day}w${i + 1}`;
+  ALL_WORDS.push({ ...word, day: d.day, level: d.level });
+}));
+
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} updateGlobalBadges(); }
+function recordActivity(actions = 1) {
+  const k = todayKey();
+  if (!state.activityLog[k]) state.activityLog[k] = { actions: 0, seconds: 0 };
+  state.activityLog[k].actions += actions;
+  saveState();
+}
+function computeStreak() {
+  const dates = Object.keys(state.activityLog).filter(k => { const e = state.activityLog[k]; return e && (e.actions > 0 || e.seconds >= 60); });
+  if (!dates.length) return 0;
+  const set = new Set(dates);
+  let streak = 0, offset = set.has(todayKey(0)) ? 0 : (set.has(todayKey(-1)) ? -1 : null);
+  if (offset === null) return 0;
+  while (set.has(todayKey(offset))) { streak++; offset--; }
+  return streak;
+}
+function getUnlockedWords() {
+  const set = new Set([1, state.recommendedDay, state.selectedDay, ...state.completedDays]);
+  return ALL_WORDS.filter(x => set.has(x.day));
+}
+function getDueWords(pool) {
+  const today = todayKey();
+  return pool.filter(x => !state.srs[x.id] || state.srs[x.id].dueDate <= today);
+}
+
+// 7. TEXT-TO-SPEECH & 15-MIN TIMER
+let speechRate = 0.9, activePlayAllStop = false, preferredEnVoice = null;
+function resolveEnVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const v = window.speechSynthesis.getVoices();
+  return v.find(x => /en[-_]US/i.test(x.lang) && /natural|google|aria|jenny|samantha/i.test(x.name)) || v.find(x => /en[-_]US/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null;
+}
+if ("speechSynthesis" in window) {
+  preferredEnVoice = resolveEnVoice();
+  window.speechSynthesis.onvoiceschanged = () => { preferredEnVoice = resolveEnVoice(); };
+}
+function stopAllSpeech() {
+  activePlayAllStop = true;
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  document.querySelectorAll(".btn-listen.speaking").forEach(b => b.classList.remove("speaking"));
+  document.querySelectorAll(".dialogue-line.active-line").forEach(el => el.classList.remove("active-line"));
+}
+function speakText(text, btn = null, onEnd = null) {
+  if (!("speechSynthesis" in window)) { showToast("Бұл браузерде дыбыстап оқу қолжетімді емес."); if (onEnd) onEnd(); return; }
+  window.speechSynthesis.cancel();
+  document.querySelectorAll(".btn-listen.speaking").forEach(b => b.classList.remove("speaking"));
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = speechRate;
+  if (!preferredEnVoice) preferredEnVoice = resolveEnVoice();
+  if (preferredEnVoice) u.voice = preferredEnVoice;
+  if (btn) btn.classList.add("speaking");
+  u.onend = u.onerror = () => { if (btn) btn.classList.remove("speaking"); if (onEnd) onEnd(); };
+  window.speechSynthesis.speak(u);
+}
+function toggleSpeechRate() {
+  speechRate = speechRate === 0.9 ? 0.72 : (speechRate === 0.72 ? 1.0 : 0.9);
+  const lbl = `Жылдамдық: ${speechRate === 0.72 ? "0.7x (Баяу)" : (speechRate === 0.9 ? "0.9x" : "1.0x")}`;
+  ["dlg-speed-btn", "spk-speed-btn"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = lbl; });
+  showToast(lbl);
+}
+
+let timerRunning = false, timerInterval = null;
+function formatTimerDisplay() {
+  const done = state.dailyTimer.date === todayKey() ? state.dailyTimer.seconds : 0;
+  const rem = Math.max(0, 900 - done), el = document.getElementById("timer-display");
+  if (el) el.textContent = rem === 0 ? "15:00 ✓" : `${String(Math.floor(rem / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}`;
+}
+function toggleDailyTimer() {
+  timerRunning = !timerRunning;
+  const pill = document.getElementById("timer-pill");
+  if (timerRunning) {
+    pill.classList.add("timer-active"); showToast("15 минуттық күнделікті таймер қосылды");
+    timerInterval = setInterval(() => {
+      const k = todayKey();
+      if (state.dailyTimer.date !== k) state.dailyTimer = { date: k, seconds: 0 };
+      state.dailyTimer.seconds++;
+      if (!state.activityLog[k]) state.activityLog[k] = { actions: 0, seconds: 0 };
+      state.activityLog[k].seconds++;
+      formatTimerDisplay();
+      if (state.dailyTimer.seconds === 900) { recordActivity(1); showToast("Құттықтаймыз! Бүгінгі 15 минут орындалды 🎉"); }
+      else if (state.dailyTimer.seconds % 15 === 0) saveState();
+    }, 1000);
+  } else { pill.classList.remove("timer-active"); clearInterval(timerInterval); saveState(); showToast("Таймер кідіртілді"); }
+}
+
+// 8. NAVIGATION & SECTIONS
+let currentRoute = "home", toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function toggleMobileDrawer(open) {
+  document.getElementById("mobile-drawer").classList.toggle("open", open);
+  document.getElementById("drawer-backdrop").classList.toggle("open", open);
+}
+function navigate(route) {
+  stopAllSpeech(); currentRoute = route;
+  document.querySelectorAll(".section-view").forEach(s => s.classList.remove("active"));
+  document.getElementById(`view-${route}`)?.classList.add("active");
+  document.querySelectorAll(".nav-btn, .bnav-btn, .drawer-item").forEach(b => b.classList.toggle("active", b.dataset.route === route));
+  document.getElementById("mobile-more-btn")?.classList.toggle("active", ["test", "dialogues", "tips", "progress"].includes(route));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (route === "flashcards" && fcQueue.length === 0) buildFlashcardQueue();
+  renderRoute(route);
+}
+function renderRoute(route) {
+  const m = { home: renderHome, test: renderTest, plan: renderPlan, flashcards: renderFlashcards, dialogues: renderDialogues, speaking: renderSpeaking, tips: renderTips, progress: renderProgress };
+  if (m[route]) m[route]();
+}
+function startLearning() {
+  const next = DAYS_DATA.find(d => d.day >= state.recommendedDay && !state.completedDays.includes(d.day))
+    || DAYS_DATA.find(d => !state.completedDays.includes(d.day)) || DAYS_DATA[0];
+  state.selectedDay = next.day; saveState(); navigate("plan");
+}
+function updateGlobalBadges() {
+  const hs = document.getElementById("header-streak"); if (hs) hs.textContent = computeStreak();
+  const due = getDueWords(getUnlockedWords()).length, mb = document.getElementById("mobile-due-badge");
+  if (mb) { mb.textContent = due; mb.classList.toggle("hidden", due === 0); }
+  formatTimerDisplay();
+}
+function renderHome() {
+  document.getElementById("home-level-badge").textContent = `Деңгей: ${state.testResult ? state.testResult.level : "A1"}`;
+  document.getElementById("home-streak").textContent = `${computeStreak()} күн`;
+  document.getElementById("home-days").textContent = `${state.completedDays.length} / ${DAYS_DATA.length}`;
+  document.getElementById("home-due").textContent = `${getDueWords(getUnlockedWords()).length} сөз`;
+}
+
+// 9. LEVEL TEST
+let testIndex = 0, testScore = 0, testAnswered = null, testHistory = [], testFinished = false;
+function startNewTest() { testIndex = 0; testScore = 0; testAnswered = null; testHistory = []; testFinished = false; renderTest(); }
+function answerTest(idx) {
+  if (testAnswered !== null) return;
+  const q = LEVEL_TEST[testIndex], ok = idx === q.answer;
+  testAnswered = idx; if (ok) testScore++;
+  testHistory.push({ q, isCorrect: ok }); renderTest();
+}
+function nextTestQuestion() {
+  if (testIndex < LEVEL_TEST.length - 1) { testIndex++; testAnswered = null; renderTest(); return; }
+  testFinished = true;
+  const level = testScore >= 8 ? "B1" : (testScore >= 5 ? "A2" : "A1");
+  const startDay = testScore >= 8 ? 21 : (testScore >= 5 ? 11 : 1);
+  state.testResult = { score: testScore, level, startDay, date: todayKey() };
+  state.recommendedDay = startDay; state.selectedDay = startDay;
+  recordActivity(1); renderTest();
+}
+function renderTest() {
+  const box = document.getElementById("test-container");
+  if (testFinished) {
+    const res = state.testResult || { score: testScore, level: "A1", startDay: 1 };
+    const desc = {
+      A1: "Сіз жаңадан бастап жатырсыз. 1-күннен бастап негізгі сөздер мен қарапайым сөйлемдерді меңгеру ең тиімді.",
+      A2: "Сізде базалық білім бар! Сөздік қорыңызды кеңейтіп, өмірлік диалогтарды жаттығу үшін 11-күннен бастаған дұрыс.",
+      B1: "Тамаша нәтиже! Еркін сөйлеу, пікір білдіру және күрделі шақтарды бекіту үшін 21-күннен бастауды ұсынамыз."
+    };
+    box.innerHTML = `
+      <div style="text-align:center; padding:8px 0 18px;">
+        <span class="badge badge-success" style="font-size:.9rem; padding:6px 14px;">Тест аяқталды</span>
+        <h3 style="font-size:2rem; margin:12px 0 4px;">Сіздің деңгейіңіз: ${res.level}</h3>
+        <p style="font-size:1.1rem; font-weight:700; color:var(--primary); margin-bottom:10px;">Дұрыс жауап: ${res.score} / 10</p>
+        <p class="sec-txt" style="max-width:52ch; margin:0 auto 18px;">${desc[res.level]}</p>
+        <div style="padding:14px; background:var(--p-soft); border:1px solid var(--p-bd); border-radius:14px; margin-bottom:20px;">
+          <strong>Ұсынылған бастау күні: ${res.startDay}-күн (${res.level})</strong>
+        </div>
+        <div class="flex-wrap" style="justify-content:center;">
+          <button class="btn btn-primary" onclick="state.selectedDay=${res.startDay}; saveState(); navigate('plan');">${res.startDay}-күннен бастау →</button>
+          <button class="btn btn-outline" onclick="startNewTest()">Тестті қайта тапсыру</button>
+        </div>
+      </div>
+      ${testHistory.length ? `<div style="border-top:1px solid var(--border); padding-top:16px;"><h4 class="mb-2">Жауаптарды шолу:</h4>
+        <div style="display:grid; gap:8px;">${testHistory.map(h => `<div style="padding:10px 12px; border-radius:10px; background:${h.isCorrect ? "var(--ok-soft)" : "var(--err-soft)"}; font-size:.9rem;">
+          <strong>${h.isCorrect ? "✓" : "✕"} ${escHtml(h.q.explainEn)}</strong><div class="sec-txt">${escHtml(h.q.explainKk)}</div></div>`).join("")}</div></div>` : ""}`;
+    return;
+  }
+  const q = LEVEL_TEST[testIndex], pct = Math.round(((testIndex + (testAnswered !== null ? 1 : 0)) / LEVEL_TEST.length) * 100);
+  box.innerHTML = `
+    <div class="flex-between mb-2" style="font-weight:700;"><span>Сұрақ ${testIndex + 1} / ${LEVEL_TEST.length}</span><span class="badge badge-primary">Ұпай: ${testScore}</span></div>
+    <div class="progress-track mb-4"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <h3 style="font-size:1.18rem; line-height:1.4;">${escHtml(q.q)}</h3>
+    <div class="test-options">${q.options.map((opt, idx) => {
+      let cls = "option-btn", icon = "";
+      if (testAnswered !== null) { if (idx === q.answer) { cls += " correct"; icon = "✓"; } else if (idx === testAnswered) { cls += " wrong"; icon = "✕"; } }
+      return `<button class="${cls}" ${testAnswered !== null ? "disabled" : ""} onclick="answerTest(${idx})"><span>${escHtml(opt)}</span><span>${icon}</span></button>`;
+    }).join("")}</div>
+    ${testAnswered !== null ? `<div class="test-feedback"><div class="flex-between mb-2"><strong>${escHtml(q.explainEn)}</strong>${listenBtn(q.explainEn)}</div><p class="sec-txt" style="font-size:.92rem;">${escHtml(q.explainKk)}</p></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="nextTestQuestion()">${testIndex < LEVEL_TEST.length - 1 ? "Келесі сұрақ →" : "Нәтижені көру →"}</button>` : ""}`;
+}
+
+// 10. 30-DAY PLAN
+let planFilter = "all";
+function setPlanFilter(f) {
+  planFilter = f;
+  document.querySelectorAll("#plan-filters .pill-tab").forEach(b => b.classList.toggle("active", b.dataset.filter === f));
+  renderPlanGrid();
+}
+function selectDay(dayNum, scroll = false) {
+  state.selectedDay = dayNum; saveState(); renderPlanGrid(); renderDayLesson();
+  if (scroll) document.getElementById("lesson-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function toggleDayCompletion(dayNum) {
+  const idx = state.completedDays.indexOf(dayNum), dayObj = DAYS_DATA.find(d => d.day === dayNum);
+  if (idx === -1) {
+    state.completedDays.push(dayNum);
+    if (dayObj) dayObj.words.forEach(item => {
+      if (!state.learnedWords.includes(item.id)) state.learnedWords.push(item.id);
+      if (!state.srs[item.id]) state.srs[item.id] = { step: 0, dueDate: todayKey(0), reps: 0 };
+    });
+    recordActivity(2); showToast(`${dayNum}-күн сәтті аяқталды! ${dayObj ? dayObj.words.length : 8} сөз карточкаға қосылды ✓`);
+  } else { state.completedDays.splice(idx, 1); saveState(); showToast(`${dayNum}-күн аяқталмаған күйге ауысты`); }
+  renderPlan();
+}
+function toggleDaySpeaking(dayNum) {
+  const idx = state.daySpeakingDone.indexOf(dayNum);
+  if (idx === -1) { state.daySpeakingDone.push(dayNum); recordActivity(1); showToast("Керемет! Дауыстап орындалды ✓"); }
+  else { state.daySpeakingDone.splice(idx, 1); saveState(); }
+  renderDayLesson();
+}
+function playDayDialogue(dayNum) { const d = DAYS_DATA.find(x => x.day === dayNum); if (d) playLinesSequence(d.dialogue.lines, "day-dlg-line"); }
+function renderPlanGrid() {
+  const list = planFilter === "all" ? DAYS_DATA : DAYS_DATA.filter(d => d.level === planFilter);
+  document.getElementById("days-grid").innerHTML = list.map(d => {
+    const done = state.completedDays.includes(d.day), sel = state.selectedDay === d.day;
+    return `<button class="day-tile ${done ? "completed" : ""} ${sel ? "selected" : ""}" onclick="selectDay(${d.day}, true)">
+      <div class="flex-between"><span style="font-weight:800;font-size:.96rem;">${d.day}-күн</span>
+        <span class="badge ${done ? "badge-success" : "badge-primary"}" style="font-size:.72rem;padding:2px 7px;">${done ? "✓ Дайын" : d.level}</span></div>
+      <div class="day-topic">${escHtml(d.titleKk)}</div></button>`;
+  }).join("");
+}
+function renderDayLesson() {
+  const d = DAYS_DATA.find(x => x.day === state.selectedDay) || DAYS_DATA[0];
+  const isDone = state.completedDays.includes(d.day), isSpk = state.daySpeakingDone.includes(d.day);
+  document.getElementById("lesson-panel").innerHTML = `
+    <div class="flex-between">
+      <div>
+        <div class="flex-wrap mb-2"><span class="badge badge-primary">${d.day}-күн • ${d.level}</span>
+          ${d.day === state.recommendedDay ? '<span class="badge badge-warning">Ұсынылған күн</span>' : ""}
+          ${isDone ? '<span class="badge badge-success">✓ Аяқталды</span>' : ""}</div>
+        <h3 style="font-size:1.35rem;">${escHtml(d.titleKk)}</h3>
+        <p class="mut-txt" style="font-size:.92rem;">${escHtml(d.titleEn)}</p>
+      </div>
+      <button class="btn ${isDone ? "btn-success" : "btn-primary"}" onclick="toggleDayCompletion(${d.day})">${isDone ? "✓ Сабақ аяқталды" : "Күнді аяқтау"}</button>
+    </div>
+
+    <div class="lesson-block">
+      <div class="lesson-block-title"><span>1. Жаңа ${d.words.length} сөз</span><button class="btn btn-soft btn-sm" onclick="navigate('flashcards')">Карточкада жаттау →</button></div>
+      <div class="words-grid">${d.words.map(x => `
+        <div class="word-card">
+          <div class="flex-between" style="align-items:flex-start;"><div><div class="word-en">${escHtml(x.en)}</div>${x.tr ? `<div class="word-tr">[${escHtml(x.tr)}]</div>` : ""}</div>${listenBtn(x.en)}</div>
+          <div class="word-kk">${escHtml(x.kk)}</div>
+          <div class="word-ex"><div class="flex-between"><span style="font-weight:600;">${escHtml(x.exEn)}</span>${listenBtn(x.exEn, "🔊", true)}</div><div class="sec-txt" style="margin-top:2px;">${escHtml(x.exKk)}</div></div>
+        </div>`).join("")}</div>
+    </div>
+
+    <div class="lesson-block">
+      <div class="lesson-block-title"><span>2. Қысқа диалог: ${escHtml(d.dialogue.titleKk)}</span><button class="btn-listen" onclick="playDayDialogue(${d.day})">🔊 Толық тыңдау</button></div>
+      <div class="dialogue-list">${d.dialogue.lines.map((l, i) => `
+        <div class="dialogue-line" id="day-dlg-line-${i}">
+          <div><span class="speaker-badge ${l.sp === "B" ? "b" : ""}">${escHtml(l.sp)}</span><div style="font-weight:700;font-size:1.03rem;">${escHtml(l.en)}</div><div class="sec-txt" style="font-size:.92rem;">${escHtml(l.kk)}</div></div>
+          ${listenBtn(l.en)}
+        </div>`).join("")}</div>
+    </div>
+
+    <div class="lesson-block">
+      <div class="lesson-block-title"><span>3. Мини грамматика: ${escHtml(d.grammar.titleKk)}</span></div>
+      <div class="grammar-box">
+        <p style="font-weight:500;">${escHtml(d.grammar.ruleKk)}</p>
+        <div style="display:grid; gap:8px; margin-top:12px;">${d.grammar.examples.map(ex => `
+          <div class="grammar-ex"><div><div style="font-weight:700;">${escHtml(ex.en)}</div><div class="sec-txt" style="font-size:.88rem;">${escHtml(ex.kk)}</div></div>${listenBtn(ex.en)}</div>`).join("")}</div>
+      </div>
+    </div>
+
+    <div class="lesson-block">
+      <div class="lesson-block-title"><span>4. Сөйлеу тапсырмасы</span></div>
+      <div class="speaking-task-box">
+        <p style="font-weight:700;">${escHtml(d.speaking.promptKk)}</p>
+        <div class="speaking-model"><div class="flex-between"><strong style="font-size:1.03rem;">${escHtml(d.speaking.modelEn)}</strong>${listenBtn(d.speaking.modelEn, "🔊 Үлгіні тыңдау")}</div><div class="sec-txt" style="font-size:.9rem;margin-top:4px;">${escHtml(d.speaking.modelKk)}</div></div>
+        ${saidAloudField(isSpk, `toggleDaySpeaking(${d.day})`)}
+      </div>
+    </div>
+
+    <div class="flex-between mt-4" style="padding-top:16px; border-top:1px solid var(--border);">
+      <button class="btn btn-outline" ${d.day <= 1 ? "disabled style='opacity:.45'" : ""} onclick="selectDay(${d.day - 1}, true)">← ${d.day - 1}-күн</button>
+      <button class="btn ${isDone ? "btn-outline" : "btn-success"}" onclick="toggleDayCompletion(${d.day})">${isDone ? "✓ Аяқталды" : "✓ Бүгінгі сабақты аяқтау"}</button>
+      <button class="btn btn-outline" ${d.day >= DAYS_DATA.length ? "disabled style='opacity:.45'" : ""} onclick="selectDay(${d.day + 1}, true)">${d.day + 1}-күн →</button>
+    </div>`;
+}
+function renderPlan() {
+  document.getElementById("plan-completed-badge").textContent = `Аяқталған: ${state.completedDays.length} / ${DAYS_DATA.length}`;
+  renderPlanGrid(); renderDayLesson();
+}
+
+// 11. FLASHCARDS (Spaced Repetition: Repeat soon / 1, 3, 7, 14 days)
+let fcDeckMode = "due", fcQueue = [], fcFlipped = false;
+function populateDeckSelector() {
+  const sel = document.getElementById("fc-deck-select");
+  if (!sel || sel.options.length > 3) return;
+  DAYS_DATA.forEach(d => { const o = document.createElement("option"); o.value = `day-${d.day}`; o.textContent = `${d.day}-күн: ${d.titleKk}`; sel.appendChild(o); });
+}
+function buildFlashcardQueue() {
+  if (fcDeckMode === "due") fcQueue = getDueWords(getUnlockedWords());
+  else if (fcDeckMode === "unlocked") fcQueue = [...getUnlockedWords()];
+  else if (fcDeckMode === "all") fcQueue = [...ALL_WORDS];
+  else if (fcDeckMode.startsWith("day-")) { const n = Number(fcDeckMode.split("-")[1]); fcQueue = ALL_WORDS.filter(x => x.day === n); }
+  fcFlipped = false;
+}
+function changeFlashcardDeck(mode) { fcDeckMode = mode; buildFlashcardQueue(); renderFlashcards(); }
+function flipCurrentCard() { const c = document.getElementById("active-flip-card"); if (!c) return; fcFlipped = !fcFlipped; c.classList.toggle("flipped", fcFlipped); }
+function answerFlashcard(known) {
+  if (!fcQueue.length) return;
+  const item = fcQueue.shift(), rec = state.srs[item.id] || { step: 0, dueDate: todayKey(), reps: 0 };
+  if (known) {
+    const nextStep = Math.min(rec.step + 1, SRS_INTERVALS.length), days = SRS_INTERVALS[Math.min(rec.step, SRS_INTERVALS.length - 1)];
+    state.srs[item.id] = { step: nextStep, dueDate: todayKey(days), reps: rec.reps + 1 };
+    if (!state.learnedWords.includes(item.id)) state.learnedWords.push(item.id);
+    recordActivity(1); showToast(`«${item.en}» — ${days} күннен кейін қайталанады ✓`);
+  } else {
+    state.srs[item.id] = { step: 0, dueDate: todayKey(0), reps: rec.reps };
+    fcQueue.splice(Math.min(2, fcQueue.length), 0, item);
+    recordActivity(1); showToast(`«${item.en}» — сәлден соң қайта шығады 🔄`);
+  }
+  fcFlipped = false; renderFlashcards();
+}
+function renderFlashcards() {
+  populateDeckSelector();
+  document.getElementById("fc-queue-badge").textContent = `Кезекте: ${fcQueue.length}`;
+  document.getElementById("fc-learned-badge").textContent = `Жатталған: ${state.learnedWords.length}`;
+  const body = document.getElementById("fc-stage-body");
+  if (!fcQueue.length) {
+    body.innerHTML = `<div class="card" style="text-align:center; padding:34px 20px;">
+      <div style="font-size:2.6rem; margin-bottom:8px;">🎉</div>
+      <h3 style="font-size:1.35rem; margin-bottom:8px;">Бүгінгі карточкалар аяқталды!</h3>
+      <p class="sec-txt mb-4">Сіз ашылған барлық сөзді қайталап шықтыңыз. Келесі сабақты ашыңыз немесе ашылған сөздерді қайта шолыңыз.</p>
+      <div class="flex-wrap" style="justify-content:center;">
+        <button class="btn btn-primary" onclick="navigate('plan')">30 күндік жоспарға өту</button>
+        <button class="btn btn-soft" onclick="document.getElementById('fc-deck-select').value='unlocked'; changeFlashcardDeck('unlocked');">Ашылған сөздерді қайталау</button>
+      </div></div>`;
+    return;
+  }
+  const item = fcQueue[0], rec = state.srs[item.id] || { step: 0, dueDate: todayKey(), reps: 0 };
+  const nextDays = SRS_INTERVALS[Math.min(rec.step, SRS_INTERVALS.length - 1)];
+  const stepLbl = rec.step === 0 ? "Жаңа / Қайталау" : `Аралық: ${SRS_INTERVALS[rec.step - 1]} күн`;
+  body.innerHTML = `
+    <div class="flip-perspective">
+      <div class="flip-card ${fcFlipped ? "flipped" : ""}" id="active-flip-card" onclick="flipCurrentCard()" tabindex="0" role="button" aria-label="Карточканы аудару">
+        <div class="flip-face front">
+          <div class="flex-between"><span class="badge badge-primary">${item.day}-күн • ${item.level}</span><span class="badge">${stepLbl}</span></div>
+          <div class="fc-main">
+            <div class="fc-word-en">${escHtml(item.en)}</div>
+            ${item.tr ? `<div class="mut-txt" style="margin-top:4px; font-weight:600;">[${escHtml(item.tr)}]</div>` : ""}
+            <p class="sec-txt mt-3" style="font-size:.98rem;">${escHtml(item.exEn)}</p>
+          </div>
+          <div class="flex-between">${listenBtn(`${item.en}. ${item.exEn}`)}<span class="mut-txt" style="font-size:.82rem; font-weight:600;">Аудару үшін басыңыз ↻</span></div>
+        </div>
+        <div class="flip-face back">
+          <div class="flex-between"><span class="badge badge-success">Қазақша аудармасы</span><strong class="mut-txt">${escHtml(item.en)}</strong></div>
+          <div class="fc-main">
+            <div class="fc-word-kk">${escHtml(item.kk)}</div>
+            <div class="fc-ex-box"><div style="font-weight:700;">${escHtml(item.exEn)}</div><div class="sec-txt" style="font-size:.93rem; margin-top:2px;">${escHtml(item.exKk)}</div></div>
+          </div>
+          <div class="flex-between">${listenBtn(item.exEn, "🔊 Мысалды тыңдау")}<span class="mut-txt" style="font-size:.82rem; font-weight:600;">Аудару үшін басыңыз ↻</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-actions">
+      <button class="fc-btn btn-warning" onclick="answerFlashcard(false)"><span>🔄 Қайталау</span><small>Жақын арада оралады</small></button>
+      <button class="fc-btn btn-success" onclick="answerFlashcard(true)"><span>✓ Білемін</span><small>${nextDays} күннен кейін</small></button>
+    </div>`;
+}
+
+// 12. DIALOGUES, SPEAKING, TIPS, PROGRESS
+let activeDialogueId = "airport", showDialogueKk = true;
+function selectDialogue(id) { stopAllSpeech(); activeDialogueId = id; renderDialogues(); }
+function toggleDialogueTranslations() {
+  showDialogueKk = !showDialogueKk;
+  const btn = document.getElementById("dlg-tr-btn");
+  if (btn) btn.textContent = showDialogueKk ? "Аударманы жасыру" : "Аударманы көрсету";
+  renderDialogues();
+}
+function playLinesSequence(lines, prefix) {
+  stopAllSpeech(); activePlayAllStop = false; let i = 0;
+  function next() {
+    if (activePlayAllStop || i >= lines.length) { document.querySelectorAll(".dialogue-line.active-line").forEach(e => e.classList.remove("active-line")); return; }
+    document.querySelectorAll(".dialogue-line.active-line").forEach(e => e.classList.remove("active-line"));
+    document.getElementById(`${prefix}-${i}`)?.classList.add("active-line");
+    const cur = lines[i++]; speakText(cur.en, null, () => { if (!activePlayAllStop) setTimeout(next, 350); });
+  }
+  next();
+}
+function playAllDialogueLines() { const d = DIALOGUES_DATA.find(x => x.id === activeDialogueId) || DIALOGUES_DATA[0]; playLinesSequence(d.lines, "main-dlg-line"); }
+function renderDialogues() {
+  document.getElementById("dialogue-tabs").innerHTML = DIALOGUES_DATA.map(d =>
+    `<button class="pill-tab ${d.id === activeDialogueId ? "active" : ""}" onclick="selectDialogue('${d.id}')">${d.icon} ${escHtml(d.titleKk)}</button>`).join("");
+  const d = DIALOGUES_DATA.find(x => x.id === activeDialogueId) || DIALOGUES_DATA[0];
+  document.getElementById("dlg-title").textContent = `${d.icon} ${d.titleKk}`;
+  document.getElementById("dlg-subtitle").textContent = d.subtitleKk;
+  document.getElementById("dlg-lines").innerHTML = d.lines.map((l, i) => `
+    <div class="dialogue-line" id="main-dlg-line-${i}">
+      <div><span class="speaker-badge ${l.side === "B" ? "b" : ""}">${escHtml(l.sp)}</span><div style="font-weight:700;font-size:1.03rem;">${escHtml(l.en)}</div>${showDialogueKk ? `<div class="sec-txt" style="font-size:.92rem;">${escHtml(l.kk)}</div>` : ""}</div>
+      ${listenBtn(l.en)}
+    </div>`).join("");
+}
+
+let speakingFilter = "all", activeSpeakingId = "sp1";
+const getFilteredSpeaking = () => speakingFilter === "all" ? SPEAKING_PHRASES : SPEAKING_PHRASES.filter(p => p.level === speakingFilter);
+function setSpeakingFilter(lvl) {
+  speakingFilter = lvl;
+  document.querySelectorAll("#speaking-filters .pill-tab").forEach(b => b.classList.toggle("active", b.dataset.level === lvl));
+  const list = getFilteredSpeaking();
+  if (list.length && !list.some(x => x.id === activeSpeakingId)) activeSpeakingId = list[0].id;
+  renderSpeaking();
+}
+function toggleSpeakingDone(id, advance = false) {
+  const idx = state.speakingDone.indexOf(id);
+  if (idx === -1) { state.speakingDone.push(id); recordActivity(1); showToast("Тамаша! Сөйлем дауыстап айтылды ✓"); }
+  else if (!advance) { state.speakingDone.splice(idx, 1); saveState(); }
+  if (advance) { const l = getFilteredSpeaking(), c = l.findIndex(x => x.id === id); if (c >= 0 && c < l.length - 1) activeSpeakingId = l[c + 1].id; }
+  renderSpeaking();
+}
+function renderSpeaking() {
+  const list = getFilteredSpeaking(), active = list.find(x => x.id === activeSpeakingId) || list[0], done = state.speakingDone.includes(active.id);
+  document.getElementById("speaking-count-badge").textContent = `Айтылған: ${state.speakingDone.length} / ${SPEAKING_PHRASES.length}`;
+  document.getElementById("speaking-spotlight").innerHTML = `
+    <div class="flex-between mb-3"><span class="badge badge-primary">${active.level} • ${escHtml(active.cat)}</span><span class="mut-txt" style="font-size:.86rem;font-weight:600;">Алдымен тыңдап, сосын дауыстап қайталаңыз</span></div>
+    <h3 style="font-size:clamp(1.25rem,3vw,1.55rem);line-height:1.35;margin-bottom:8px;">${escHtml(active.en)}</h3>
+    <p class="sec-txt mb-4">${escHtml(active.kk)}</p>
+    <div class="flex-wrap mb-4">
+      <button class="btn btn-primary" data-say="${escHtml(active.en)}" onclick="speakText(this.dataset.say, this)">🔊 Тыңдау (Қайталаңыз)</button>
+      <button class="btn btn-outline" onclick="toggleSpeakingDone('${active.id}', true)">Келесі сөйлем →</button>
+    </div>
+    ${saidAloudField(done, `toggleSpeakingDone('${active.id}', false)`)}`;
+
+  document.getElementById("speaking-list").innerHTML = list.map(x => {
+    const ok = state.speakingDone.includes(x.id);
+    return `<div class="speaking-item ${ok ? "done" : ""}">
+      <div style="flex:1;cursor:pointer;" onclick="activeSpeakingId='${x.id}';renderSpeaking();">
+        <span class="badge ${ok ? "badge-success" : "badge-primary"} mb-2" style="font-size:.74rem;">${x.level} • ${escHtml(x.cat)}</span>
+        <div style="font-weight:700;font-size:1.02rem;">${escHtml(x.en)}</div>
+        <div class="sec-txt" style="font-size:.9rem;">${escHtml(x.kk)}</div>
+      </div>
+      <div class="flex-wrap">
+        ${listenBtn(x.en)}
+        <label class="btn btn-sm ${ok ? "btn-success" : "btn-outline"}" style="cursor:pointer;">
+          <input type="checkbox" style="display:none;" ${ok ? "checked" : ""} onchange="toggleSpeakingDone('${x.id}', false)" />
+          <span>${ok ? "✓ Дауыстап айттым" : "Дауыстап айттым"}</span>
+        </label>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderTips() {
+  document.getElementById("tips-grid").innerHTML = TIPS_DATA.map(t => `
+    <article class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;gap:10px;"><span class="tip-num">${t.num}</span><h3 style="font-size:1.08rem;line-height:1.3;">${escHtml(t.titleKk)}</h3></div>
+      <p class="sec-txt" style="font-size:.95rem;">${escHtml(t.bodyKk)}</p>
+      <div class="tip-example"><div style="font-weight:700;">${escHtml(t.exEn)}</div><div class="sec-txt" style="margin-top:2px;">${escHtml(t.exKk)}</div></div>
+    </article>`).join("");
+}
+
+function renderProgress() {
+  const streak = computeStreak(), daysCount = state.completedDays.length;
+  document.getElementById("progress-stats").innerHTML = `
+    <div class="card"><span class="badge badge-warning">🔥 Үзіліссіз күн</span><div class="stat-value">${streak} күн</div><div class="sec-txt" style="font-size:.88rem;font-weight:600;">Күнделікті серия (Streak)</div></div>
+    <div class="card"><span class="badge badge-primary">📚 Сөздік қоры</span><div class="stat-value">${state.learnedWords.length} / ${ALL_WORDS.length}</div><div class="sec-txt" style="font-size:.88rem;font-weight:600;">Жатталған сөздер</div></div>
+    <div class="card"><span class="badge badge-success">✅ 30 күн жоспары</span><div class="stat-value">${daysCount} / ${DAYS_DATA.length}</div><div class="sec-txt" style="font-size:.88rem;font-weight:600;">Аяқталған күндер</div></div>
+    <div class="card"><span class="badge badge-primary">🎙️ Сөйлеу</span><div class="stat-value">${state.speakingDone.length} / ${SPEAKING_PHRASES.length}</div><div class="sec-txt" style="font-size:.88rem;font-weight:600;">Дауыстап айтылған</div></div>`;
+
+  const pct = Math.round((daysCount / DAYS_DATA.length) * 100);
+  document.getElementById("prog-pct").textContent = `${pct}%`;
+  document.getElementById("prog-overall-bar").style.width = `${pct}%`;
+  document.getElementById("prog-level-bars").innerHTML = [
+    { lvl: "A1 (1–10 күн)", min: 1, max: 10 }, { lvl: "A2 (11–20 күн)", min: 11, max: 20 }, { lvl: "B1 (21–30 күн)", min: 21, max: 30 }
+  ].map(l => {
+    const done = state.completedDays.filter(d => d >= l.min && d <= l.max).length;
+    return `<div><div class="flex-between mb-2" style="font-size:.9rem;font-weight:700;"><span>${l.lvl}</span><span>${done} / 10</span></div>
+      <div class="progress-track"><div class="progress-fill ${done === 10 ? "green" : ""}" style="width:${done * 10}%"></div></div></div>`;
+  }).join("");
+
+  const kkDays = ["Жс", "Дс", "Сс", "Ср", "Бс", "Жм", "Сб"], last7 = [];
+  let maxVal = 3;
+  for (let i = -6; i <= 0; i++) {
+    const dt = new Date(); dt.setDate(dt.getDate() + i);
+    const log = state.activityLog[todayKey(i)] || { actions: 0, seconds: 0 }, score = log.actions + Math.floor(log.seconds / 60);
+    if (score > maxVal) maxVal = score;
+    last7.push({ label: kkDays[dt.getDay()], score, isToday: i === 0 });
+  }
+  const todaySec = state.dailyTimer.date === todayKey() ? state.dailyTimer.seconds : 0;
+  document.getElementById("prog-today-min").textContent = `Бүгін: ${Math.floor(todaySec / 60)} мин`;
+  document.getElementById("prog-weekly-chart").innerHTML = last7.map(item => {
+    const h = item.score === 0 ? 4 : Math.max(12, Math.round((item.score / maxVal) * 100));
+    return `<div class="bar-col"><span class="mut-txt" style="font-size:.75rem;font-weight:700;">${item.score}</span><div class="bar-wrap"><div class="bar-fill ${item.isToday ? "today" : ""}" style="height:${h}%"></div></div><span class="sec-txt" style="font-size:.78rem;font-weight:700;">${item.label}</span></div>`;
+  }).join("");
+
+  const srsCnt = [0, 0, 0, 0, 0];
+  ALL_WORDS.forEach(x => { const s = state.srs[x.id]?.step || 0; srsCnt[Math.min(s, 4)]++; });
+  const labels = [{ t: "Жаңа / Қайталау", c: "" }, { t: "1 күн аралық", c: "badge-primary" }, { t: "3 күн аралық", c: "badge-primary" }, { t: "7 күн аралық", c: "badge-success" }, { t: "14 күн (Меңгерілді)", c: "badge-success" }];
+  document.getElementById("prog-srs-breakdown").innerHTML = labels.map((l, i) => `<div class="srs-box"><span class="badge ${l.c}">${l.t}</span><div style="font-size:1.35rem;font-weight:800;margin-top:6px;">${srsCnt[i]} сөз</div></div>`).join("");
+}
+
+function resetProgress() {
+  if (!confirm("Барлық сақталған прогресті (күндер, сөздер, streak) нөлдегіңіз келе ме?")) return;
+  state = defaultState(); saveState(); buildFlashcardQueue(); renderRoute(currentRoute); showToast("Прогресс толығымен тазартылды");
+}
+
+document.addEventListener("keydown", e => {
+  if (currentRoute === "flashcards" && (e.code === "Space" || e.code === "Enter") && document.activeElement?.id === "active-flip-card") {
+    e.preventDefault(); flipCurrentCard();
+  }
+});
+
+buildFlashcardQueue();
+updateGlobalBadges();
+renderHome();
+</script>
+</body>
+</html>
